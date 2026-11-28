@@ -30,9 +30,20 @@ export function openChat(thread) {
       }));
     const th = shell.chat.threads.find((x) => x.id === cur);
     const ms = visible(th);
-    const group = new Set(ms.map((m) => m.from)).size > 1;
+    const me = shell.chat.me;
+    const group = new Set(ms.map((m) => m.from).filter((f) => f !== me)).size > 1;
     head.replaceChildren(avatar(th.name, 'big'), h('span', { class: 'cpill' }, th.name));
-    msgs.replaceChildren(...ms.map((m) => h('div', { class: 'cmsg' }, group ? h('span', { class: 'cfrom' }, m.from) : null, h('span', { class: 'ctext' }, m.text))));
+    let first = true;
+    msgs.replaceChildren(...ms.flatMap((m) => {
+      const out = [];
+      if (m.time) {
+        out.push(h('div', { class: 'ctime' }, first ? h('b', {}, t('shell.chat.service')) : null, m.time));
+        first = false;
+      }
+      const mine = m.from === me;
+      out.push(h('div', { class: 'cmsg' + (mine ? ' me' : '') }, group && !mine ? h('span', { class: 'cfrom' }, m.from) : null, h('span', { class: 'ctext' }, m.text)));
+      return out;
+    }));
     msgs.scrollTop = msgs.scrollHeight;
   };
   const main = h('div', { class: 'cmain' }, head, msgs, h('div', { class: 'cinput' }, h('span', { class: 'cplus' }, '+'), h('span', { class: 'cfield' }, t('shell.chat.input'))));
