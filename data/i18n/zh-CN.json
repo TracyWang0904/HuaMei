@@ -78,5 +78,6 @@
   "shell.addr.ph": "输入网址",
   "shell.intranet.leave": "断开连接",
   "shell.intranet.nb": "笔记本",
-  "shell.intranet.hint": "BN内网"
+  "shell.intranet.hint": "BN内网",
+  "shell.chat.service": "信息 · 短信"
 }
