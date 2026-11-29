@@ -8,11 +8,18 @@ export function ensureContentAck(then) {
   const screen = h('div', { class: 'warnscreen', tabindex: '0' },
     h('p', { class: 'warn-text' }, t('warn.body')),
     h('p', { class: 'warn-tap' }, t('warn.tap')));
+  let done = false;
   const go = () => {
+    if (done) return;
+    done = true;
     document.removeEventListener('keydown', onKey);
-    screen.remove();
     S.update((s) => { s.contentAck = true; });
-    then();
+    screen.classList.add('out');                       // 文字渐隐
+    setTimeout(() => {
+      then();                                          // 桌面在黑屏下面先建好
+      screen.classList.add('reveal');                  // 黑屏渐隐，桌面渐现
+      setTimeout(() => screen.remove(), 1200);
+    }, 900);
   };
   const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') go(); };
   screen.addEventListener('click', go);

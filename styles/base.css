@@ -321,3 +321,8 @@ body:not(.in-intranet) .xwin { display: none; }
 .warnscreen { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 0 8vw; text-align: center; color: #e02020; cursor: pointer; outline: none; }
 .warn-text { margin: 0; font-size: clamp(32px, 4.8vw, 64px); line-height: 1.7; white-space: pre-line; }
 .warn-tap { margin: 0; font-size: clamp(16px, 1.6vw, 22px); opacity: .55; }
+.warnscreen .warn-text, .warnscreen .warn-tap { transition: opacity .8s ease; }
+.warnscreen.out { cursor: default; }
+.warnscreen.out .warn-text, .warnscreen.out .warn-tap { opacity: 0; }
+.warnscreen { transition: opacity 1.1s ease; }
+.warnscreen.reveal { opacity: 0; pointer-events: none; }
