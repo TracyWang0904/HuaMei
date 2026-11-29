@@ -13,7 +13,7 @@
   "common.close": "关闭",
   "warn.title": "内容提示",
   "warn.body": "本作含有死亡、战争、自杀、遗体与肢体残骸的描写。",
-  "warn.confirm": "确定",
+  "warn.tap": "点击任意处继续",
   "notebook.title": "笔记本",
   "notebook.words": "收录的词",
   "notebook.items": "道具",

@@ -317,3 +317,7 @@ body:not(.in-intranet) .xwin { display: none; }
 .lockwall { margin-bottom: 10px; padding: 6px 10px; background: rgba(0,0,0,.55); color: #fff; box-shadow: var(--field); white-space: pre-wrap; max-width: 90%; }
 .lockwall h3 { margin: 0 0 4px; font-size: 1em; }
 .lockwall .word { color: #9fd0ff; }
+/* 开场内容提示：黑屏红字 */
+.warnscreen { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 0 8vw; text-align: center; color: #e02020; cursor: pointer; outline: none; }
+.warn-text { margin: 0; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.7; text-wrap: balance; }
+.warn-tap { margin: 0; font-size: clamp(16px, 1.6vw, 22px); opacity: .55; }
