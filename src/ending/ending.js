@@ -18,18 +18,18 @@ export function showEnding(key, onClose) {
     applyEffects([{ flag: 'ending-d' }]);
     document.querySelector('.chatwin .fclose')?.click(); // 已经开着的聊天窗口先关掉，重开时直接停在主编私信
     openChat('editor');
-    setTimeout(() => titleCard(e, onClose), 7000);
+    setTimeout(() => titleCard(e, onClose, key), 7000);
     return;
   }
 
-  titleCard(e, onClose);
+  titleCard(e, onClose, key);
 }
 
-function titleCard(e, onClose) {
+function titleCard(e, onClose, key) {
   const lines = h('div', { class: 'ending-lines' });
   const card = h('h1', { class: 'ending-title' }, e.title);
   const back = h('button', { type: 'button', class: 'btn', hidden: true, onclick: () => { root.remove(); onClose?.(); } }, t('ending.back'));
-  const root = h('div', { class: 'ending' }, lines, card, e.terminal ? h('p', { class: 'ending-terminal' }, e.terminal) : null, back);
+  const root = h('div', { class: `ending ending-${key}` }, lines, card, e.terminal ? h('p', { class: 'ending-terminal' }, e.terminal) : null, back);
   document.body.append(root);
 
   // 逐段显示，每段间隔 2.2 秒；标题卡最后出现
