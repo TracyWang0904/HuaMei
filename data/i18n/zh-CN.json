@@ -79,5 +79,12 @@
   "shell.intranet.leave": "断开连接",
   "shell.intranet.nb": "笔记本",
   "shell.intranet.hint": "BN内网",
-  "shell.chat.service": "信息 · 短信"
+  "shell.chat.service": "信息 · 短信",
+  "shell.news.search": "搜索新闻",
+  "shell.news.comments": "网友评论",
+  "shell.forum.discuss": "讨论",
+  "shell.forum.reads": "阅读",
+  "shell.forum.follow": "关注",
+  "shell.forum.followed": "已关注",
+  "shell.forum.ago": "回答于{ago}"
 }
