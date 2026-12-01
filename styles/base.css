@@ -442,3 +442,24 @@ body:not(.in-intranet) .itask { display: none; }
 .ibar { height: 36px; }
 .sm-list button, .sm-sub button { justify-content: flex-start; }
 .sm-sub span { white-space: nowrap; }
+
+/* —— 终端 = 资源管理器窗口 —— */
+.term-page { display: flex; flex-direction: column; gap: 4px; min-height: 280px; }
+.exp-bar { display: flex; align-items: center; gap: 4px; }
+.exp-nav { width: 24px; height: 22px; text-align: center; line-height: 20px; background: var(--face); box-shadow: var(--raised); font-weight: bold; }
+.exp-nav.dis { color: var(--sh); }
+.exp-addr { flex: 1; min-width: 0; padding: 2px 8px; background: #fff; box-shadow: var(--field); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.exp-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, 124px); grid-auto-rows: min-content; gap: 6px 4px; padding: 12px 10px; min-height: 230px; background: #fff; box-shadow: var(--field); align-content: start; }
+.exp-file { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 0; background: none; color: #000; font: inherit; line-height: 1.3; text-align: center; }
+.exp-file span:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
+.exp-file:hover span:last-child, .exp-file:focus-visible span:last-child { background: var(--navy); color: #fff; outline: 1px dotted #ff0; }
+.exp-file.done { opacity: .6; }
+.exp-status { padding: 2px 8px; box-shadow: var(--field); font-size: 12px; }
+
+/* —— 资料 = 记事本窗口 —— */
+.notes .xbody { padding: 0; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.np { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.np-menu { display: flex; gap: 16px; align-items: center; padding: 2px 8px; }
+.np-flip { margin-left: auto; padding: 0 10px; border: 0; background: var(--face); box-shadow: var(--raised); font: inherit; }
+.np .paper { flex: 1; margin: 0; max-height: none; min-height: 0; padding: 12px 14px; line-height: 1.7; }
+.xwin .rich { display: inline; }

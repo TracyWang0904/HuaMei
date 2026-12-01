@@ -86,5 +86,10 @@
   "shell.forum.reads": "阅读",
   "shell.forum.follow": "关注",
   "shell.forum.followed": "已关注",
-  "shell.forum.ago": "回答于{ago}"
+  "shell.forum.ago": "回答于{ago}",
+  "shell.exp.count": "{n} 个对象",
+  "doc.menu.file": "文件",
+  "doc.menu.edit": "编辑",
+  "doc.menu.search": "搜索",
+  "doc.menu.help": "帮助"
 }
