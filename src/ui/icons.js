@@ -7,8 +7,11 @@ import keyPng from '/assets/img/ui/key.png';
 import checkPng from '/assets/img/ui/check.png';
 import warningPng from '/assets/img/ui/warning.png';
 import errorPng from '/assets/img/ui/error.png';
+import fileTextPng from '/assets/img/ui/file-text.png';
+import fileImagePng from '/assets/img/ui/file-image.png';
+import folderOrangePng from '/assets/img/ui/folder-orange.png';
 
-const PNG = { computer: computerPng, folder: folderPng, documents: documentsPng, doc: textfilePng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng };
+const PNG = { computer: computerPng, folder: folderPng, documents: documentsPng, doc: textfilePng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng, 'file-text': fileTextPng, 'file-image': fileImagePng, 'folder-open': folderOrangePng };
 
 const S = {
   doc: '<path d="M3.5 1.5h7l3 3v10h-10z" fill="#fff" stroke="#000"/><path d="M10.5 1.5v3h3" fill="#c0c0c0" stroke="#000"/><path d="M5 7.5h6M5 9.5h6M5 11.5h4" stroke="#000080"/>',
