@@ -121,12 +121,13 @@ input[type=text], textarea { cursor: text; }
 .act-done { color: var(--sh); margin: 8px 0 0; }
 
 /* —— 结局：黑屏 + 文字 + 标题卡 —— */
-.ending { position: fixed; inset: 0; z-index: 200; background: #000; color: #d8d8d8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px; text-align: center; }
-.ending-lines { max-width: 760px; display: flex; flex-direction: column; gap: 14px; }
+.ending { position: fixed; inset: 0; z-index: 200; background: #000; color: #d8d8d8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 40px; text-align: center; font-size: 22px; line-height: 1.6; }
+.ending-lines { max-width: 920px; display: flex; flex-direction: column; gap: 14px; }
 .ending-lines p { margin: 0; animation: ending-in 1.2s both; }
-.ending-title { font-size: 40px; font-weight: normal; letter-spacing: 6px; opacity: 0; transition: opacity 1.6s; margin: 0; color: #fff; }
+.ending-title { font-size: 56px; font-weight: normal; letter-spacing: 6px; opacity: 0; transition: opacity 1.6s; margin: 0; color: #fff; }
 .ending-title.show { opacity: 1; }
 .ending-terminal { margin: 0; color: #7fe08a; }
+.ending-A .ending-title { color: #e02020; }
 @keyframes ending-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* —— 终端风格（门禁键盘）：黑底、绿色细框、绿色字 —— */
@@ -301,7 +302,7 @@ body.in-intranet .rdesk, body.in-intranet .menubar, body.in-intranet .dock, body
 body:not(.in-intranet) .xwin { display: none; }
 .intranet { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; }
 .intranet.login { background: #000; color: #2cff5a; }
-.intranet.desk { background: #008080; }
+.intranet.desk { background: #008080 url("/assets/img/wallpaper-bliss.jpg") center / cover no-repeat; }
 .ilogin { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .ilogin .ititle { margin: 0 0 14px; letter-spacing: 2px; text-shadow: 0 0 6px rgba(44,255,90,.55); }
 .ilogin .puzzle { width: min(340px, calc(100% - 32px)); }
