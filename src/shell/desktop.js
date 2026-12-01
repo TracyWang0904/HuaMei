@@ -66,12 +66,12 @@ export function startDesktop(app) {
 
 const keyThread = () => shell.forum.threads.find((x) => x.key);
 
-// 三个词都收录进笔记本，10 秒后帖子自己消失（留时间让玩家把后面的信息看完）
+// 三个词都收录进笔记本，5 秒后帖子自己消失（留时间让玩家把后面的信息看完）
 function watchPost() {
   const check = () => {
     const s = S.get();
     if (s.flags.includes('post-gone')) return;
-    if (keyThread().requiredWords.every(hasWord)) setTimeout(() => applyEffects([{ flag: 'post-gone' }]), 10000);
+    if (keyThread().requiredWords.every(hasWord)) setTimeout(() => applyEffects([{ flag: 'post-gone' }]), 5000);
   };
   let armed = false;
   on('state', () => { if (!armed && !S.get().flags.includes('post-gone') && keyThread().requiredWords.every(hasWord)) { armed = true; check(); } });
