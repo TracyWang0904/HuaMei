@@ -474,3 +474,6 @@ body:not(.in-intranet) .itask { display: none; }
 .wl-main { flex: 1; min-width: 0; }
 .wlogin .lockwall { margin: 0; background: #fff; color: #000; }
 .wlogin .lockwall .word { color: #0000c0; }
+.tb-wins { flex: 1; overflow: hidden; }
+.tb-win { flex: 0 1 170px; min-width: 40px; }
+.itask .sp { flex: 0; }

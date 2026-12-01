@@ -14,7 +14,7 @@ const flat0 = (k) => k === 'flat';
 
 // 内网窗口的任务栏按钮要用：当前开着的 win98 窗口
 const wins = new Set();
-export const listWindows = () => [...wins];
+export const listWindows = () => [...wins].filter((w) => w.el.isConnected);
 const changed = () => emit('windows');
 export const focusWindow = (w) => { w.el.classList.remove('minimized'); bringToFront(w.el); changed(); };
 
