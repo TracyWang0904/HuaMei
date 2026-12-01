@@ -400,3 +400,45 @@ body:not(.in-intranet) .xwin { display: none; }
 .ans .ptext { margin: 10px 0; line-height: 1.8; } .afoot { display: flex; gap: 18px; font-size: 13px; color: var(--sub); } .vote { padding: 0 10px; border-radius: 4px; background: #e3f1fc; color: var(--blue); }
 .stats { display: flex; gap: 8px; margin-top: 10px; text-align: center; } .stats div { flex: 1; display: flex; flex-direction: column; font-size: 12px; color: var(--sub); } .stats b { font-size: 16px; color: var(--ink); }
 .rel { list-style: none; margin: 0; padding: 0; } .rel li { padding: 5px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--blue); }
+
+/* —— 内网窗口按钮：最小化、最大化、关闭（素材里的样子）—— */
+.xwin .titlebar { gap: 2px; }
+.xwin .titlebar .title { margin-left: 3px; }
+.tb-min, .tb-max { position: relative; }
+.tb-min i, .tb-max i { position: absolute; display: block; pointer-events: none; }
+.tb-min i { left: 4px; bottom: 3px; width: 8px; height: 2px; background: #000; }
+.tb-max i { left: 3px; top: 2px; width: 10px; height: 9px; border: 1px solid #000; border-top-width: 2px; box-sizing: border-box; }
+.xwin.minimized { display: none; }
+.xwin.maximized { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - 36px) !important; max-height: none; }
+
+/* —— 内网任务栏与 START 菜单 —— */
+body:not(.in-intranet) .itask { display: none; }
+.itask { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; height: 36px; display: flex; align-items: center; gap: 6px; padding: 3px 4px; background: var(--face); box-shadow: inset 0 2px 0 var(--hi); }
+.itask .sp { flex: 1; }
+.tb-start { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; font-size: 15px; letter-spacing: 1px; }
+.tb-start.on { box-shadow: var(--pressed); }
+.tb-quick { display: flex; gap: 2px; padding: 0 6px; margin-left: 2px; border-left: 2px groove #fff; }
+.tb-quick button { padding: 2px 4px; border: 0; background: none; }
+.tb-quick button:hover { box-shadow: var(--raised); }
+.tb-wins { display: flex; gap: 4px; min-width: 0; margin-left: 4px; }
+.tb-win { display: inline-flex; align-items: center; gap: 6px; max-width: 170px; min-height: 28px; padding: 0 10px; text-align: left; }
+.tb-win span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tb-win.on { box-shadow: var(--pressed); background: repeating-conic-gradient(var(--face) 0 25%, #fff 0 50%) 0 0 / 2px 2px; font-weight: bold; }
+.itask .tray { padding: 4px 12px; box-shadow: var(--field); background: var(--face); }
+.startmenu { position: absolute; left: 3px; bottom: 36px; min-width: 210px; display: flex; background: var(--face); box-shadow: var(--window); padding: 3px; }
+.sm-banner { width: 26px; background: linear-gradient(#1a1ab0, #5a5ae0); color: #fff; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+.sm-banner span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: bold; letter-spacing: 3px; }
+.sm-list, .sm-sub { list-style: none; margin: 0; padding: 2px; flex: 1; }
+.sm-list li, .sm-sub li { position: relative; }
+.sm-list button, .sm-sub button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 5px 10px 5px 8px; border: 0; background: none; color: #000; font: inherit; text-align: left; }
+.sm-list button:hover:not(:disabled), .sm-sub button:hover:not(:disabled), .sm-floor.on > button { background: var(--navy); color: #fff; }
+.sm-list button:disabled, .sm-sub button:disabled { color: var(--sh); }
+.sm-list .arr { margin-left: auto; font-style: normal; }
+.sm-list .sep { height: 0; margin: 3px 2px; border-top: 1px solid var(--sh); border-bottom: 1px solid var(--hi); }
+.sm-sub { position: absolute; left: 100%; bottom: -3px; min-width: 190px; background: var(--face); box-shadow: var(--window); padding: 3px; }
+.idesk { position: absolute; left: 0; top: 0; bottom: 36px; padding: 16px 14px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 16px; }
+.dicon2 { width: 84px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; border: 0; background: none; color: #fff; text-shadow: 1px 1px 0 #000; font: inherit; }
+.dicon2:focus-visible, .dicon2:active { outline: 1px dotted #fff; background: rgba(0,0,128,.55); }
+.ibar { height: 36px; }
+.sm-list button, .sm-sub button { justify-content: flex-start; }
+.sm-sub span { white-space: nowrap; }
