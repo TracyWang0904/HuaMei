@@ -301,7 +301,7 @@ body.in-intranet .rdesk, body.in-intranet .menubar, body.in-intranet .dock, body
 body:not(.in-intranet) .xwin { display: none; }
 .intranet { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; }
 .intranet.login { background: #000; color: #2cff5a; }
-.intranet.desk { background: #008080; }
+.intranet.desk { background: #008080 url("/assets/img/wallpaper-bliss.jpg") center / cover no-repeat; }
 .ilogin { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .ilogin .ititle { margin: 0 0 14px; letter-spacing: 2px; text-shadow: 0 0 6px rgba(44,255,90,.55); }
 .ilogin .puzzle { width: min(340px, calc(100% - 32px)); }
