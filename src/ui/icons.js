@@ -30,8 +30,8 @@ const S = {
 };
 
 // 应用 id → 图标；没有登记的用文档图标
-const BY_APP = { news: 'globe', weather: 'sun', tasks: 'doc', base: 'computer', access: 'key', mail: 'mail', recycle: 'trash', notebook: 'book' };
-export const appIcon = (app) => app.icon ?? BY_APP[app.id] ?? 'doc';
+const BY_APP = { news: 'globe', weather: 'sun', tasks: 'file-text', base: 'computer', access: 'key', mail: 'mail', recycle: 'trash', notebook: 'book' };
+export const appIcon = (app) => app.icon ?? BY_APP[app.id] ?? 'file-text';
 
 export function icon(name, size = 32) {
   const el = document.createElement('span');

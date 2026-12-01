@@ -25,7 +25,7 @@ export function openWorkstation(computerId) {
       ? h('div', { class: 'lockwall' }, comp.lockscreen.title ? h('h3', {}, comp.lockscreen.title) : null, richText(comp.lockscreen.text, { source: comp.lockscreen.source }))
       : null;
     return h('div', { class: 'wlogin' }, wall,
-      h('div', { class: 'wl-row' }, icon('key', 56), h('div', { class: 'wl-main' },
+      h('div', { class: 'wl-row' }, h('div', { class: 'wl-main' },
         comp.owner ? h('p', {}, t('ws.owner', { name: comp.owner })) : null,
         puzzlePanel(comp.login, { onSolved: () => { applyEffects([{ login: comp.id }]); setTimeout(render, 500); } }))));
   }
