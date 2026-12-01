@@ -463,3 +463,14 @@ body:not(.in-intranet) .itask { display: none; }
 .np-flip { margin-left: auto; padding: 0 10px; border: 0; background: var(--face); box-shadow: var(--raised); font: inherit; }
 .np .paper { flex: 1; margin: 0; max-height: none; min-height: 0; padding: 12px 14px; line-height: 1.7; }
 .xwin .rich { display: inline; }
+
+/* —— 工作站窗口 —— */
+.xwin.appwin { position: fixed; width: auto; display: flex; flex-direction: column; }
+.appwin .xbody { display: flex; padding: 0; flex: 1; min-height: 0; margin-top: 3px; }
+.appwin .appwin-body { margin-top: 0; width: 100%; }
+.wswin .xbody { padding: 6px; }
+.wlogin { display: flex; flex-direction: column; gap: 10px; padding: 6px 4px; }
+.wl-row { display: flex; gap: 16px; align-items: flex-start; }
+.wl-main { flex: 1; min-width: 0; }
+.wlogin .lockwall { margin: 0; background: #fff; color: #000; }
+.wlogin .lockwall .word { color: #0000c0; }
