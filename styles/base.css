@@ -555,3 +555,6 @@ body:not(.in-intranet) .itask { display: none; }
 .modal-win.terminal .nb .empty { color: #2cff5a; }
 .modal-win.terminal .nb ::-webkit-scrollbar { width: 10px; background: #000; }
 .modal-win.terminal .nb ::-webkit-scrollbar-thumb { background: #2cff5a; }
+
+/* START 菜单的 display:flex 会盖掉 hidden，导致收不回去 */
+.startmenu[hidden] { display: none; }
