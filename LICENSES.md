@@ -13,4 +13,3 @@
 
 | assets/img/ui/{notes,recycle,globe,network,phone,winsetup,calendar,film,book2,find}.png | 项目负责人从老 Windows 界面截图里裁出的图标（来源未知，疑似 Windows 95/98 图标，微软版权） | 未知 / 可能是 Microsoft | **未确认** | **未确认**。私下小范围分享可以，公开发布或上架前必须替换 |
 | assets/img/ui/disk.png | 同上 `AI矢量.ai`（光盘 Disk 图标）裁剪导出 | 未知 | **未确认** | **未确认**，同上 |
-| 内网文档图标 mypics（src/ui/icons.js 里的 SVG） | 自绘 SVG | 本项目 | 自有 | 允许 |
