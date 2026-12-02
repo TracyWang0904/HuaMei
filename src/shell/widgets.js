@@ -13,7 +13,7 @@ export function widgets() {
   const weather = h('section', { class: 'widget w-weather' },
     h('div', { class: 'w-row' }, h('div', {}, h('b', { class: 'w-place' }, w.place), h('div', { class: 'w-temp' }, `${w.temp}°`)),
       h('div', { class: 'w-cond' }, h('div', {}, w.cond), h('div', {}, `${t('shell.w.high')}${w.hi}° ${t('shell.w.low')}${w.lo}°`))),
-    h('div', { class: 'w-hours' }, w.hours.map((x) => h('div', { class: 'w-hour' }, h('span', {}, x.h), raw(glyph(x.i, 26)), h('b', {}, `${x.t}°`)))));
+    h('div', { class: 'w-hours' }, w.hours.map((x, i) => h('div', { class: 'w-hour' }, h('span', {}, `${(nowParts().hour + i) % 24}时`), raw(glyph(x.i, 26)), h('b', {}, `${x.t}°`)))));
 
   const battery = h('section', { class: 'widget w-battery' }, d.battery.map((b) => {
     const r = 26, c = 2 * Math.PI * r;

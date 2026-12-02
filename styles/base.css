@@ -539,3 +539,22 @@ body:not(.in-intranet) .itask { display: none; }
 
 /* 报纸站点里的 .ico 会自动靠右，内网的图标不能受影响（否则图标和文字不在中轴上） */
 .xwin .ico, .intranet .ico, .itask .ico, .startmenu .ico, .modal-win .ico { margin-left: 0; }
+
+/* —— 内网换屏：黑幕渐隐渐现 —— */
+.ifade { position: fixed; inset: 0; z-index: 300; background: #000; opacity: 0; animation: ifade-in .7s forwards; pointer-events: all; }
+.ifade.out { animation: ifade-out .9s forwards; }
+@keyframes ifade-in { to { opacity: 1; } }
+@keyframes ifade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* —— 接入页（黑绿终端）里的笔记本 —— */
+.modal-win.terminal.notebook { width: min(520px, calc(100% - 32px)); }
+.modal-win.terminal .nb { max-height: 60vh; overflow: auto; }
+.modal-win.terminal .nb h3 { color: #2cff5a; font-weight: normal; }
+.modal-win.terminal .nb h3::before { content: "> "; }
+.modal-win.terminal .nb .paper, .modal-win.terminal .nb ul { background: #000; color: #2cff5a; box-shadow: none; border: 1px solid #2cff5a; border-radius: 0; text-shadow: 0 0 6px rgba(44,255,90,.55); }
+.modal-win.terminal .nb .empty { color: #2cff5a; }
+.modal-win.terminal .nb ::-webkit-scrollbar { width: 10px; background: #000; }
+.modal-win.terminal .nb ::-webkit-scrollbar-thumb { background: #2cff5a; }
+
+/* START 菜单的 display:flex 会盖掉 hidden，导致收不回去 */
+.startmenu[hidden] { display: none; }

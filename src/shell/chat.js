@@ -1,3 +1,4 @@
+import { relText, stampMs } from '../core/clock.js';
 import { h } from '../ui/dom.js';
 import { openWindow } from '../ui/window.js';
 import { t } from '../core/i18n.js';
@@ -37,7 +38,7 @@ export function openChat(thread) {
     msgs.replaceChildren(...ms.flatMap((m) => {
       const out = [];
       if (m.time) {
-        out.push(h('div', { class: 'ctime' }, first ? h('b', {}, t('shell.chat.service')) : null, m.time));
+        out.push(h('div', { class: 'ctime' }, first ? h('b', {}, t('shell.chat.service')) : null, (m.showWhen?.flag ? stampMs(flagTime(m.showWhen.flag)) : relText(m.time, { clamp: 1 }))));
         first = false;
       }
       const mine = m.from === me;
@@ -51,4 +52,11 @@ export function openChat(thread) {
   const off = on('state', () => { if (w.el.isConnected) render(); });
   render();
   if (chatUnread()) applyEffects([{ flag: 'chat-read' }]);
+}
+
+// 事件发生的真实时间。老存档里没记过的，第一次看到时记成“现在”
+function flagTime(flag) {
+  let at = S.get().flagAt?.[flag];
+  if (!at) { at = Date.now(); S.update((s) => { (s.flagAt ??= {})[flag] = at; }); }
+  return at;
 }

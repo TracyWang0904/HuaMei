@@ -13,6 +13,7 @@ export function defaultSave() {
     solved: [],        // 已解开的谜题 id
     hintLevels: {},    // { 谜题id: 已看到的提示级数 }
     flags: [],
+    flagAt: {},        // { 标记: 设置时的真实时间戳 }，聊天里“事件发生后才出现的消息”用它显示时间
     loggedIn: [],
     readDocs: [],
     notebook: {},      // { 词: [出处, ...] }
