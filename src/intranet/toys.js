@@ -124,5 +124,7 @@ export function deskItems({ openNotebook, openShare }) {
     { id: 'film', icon: 'film', run: openFilm },
     { id: 'clock', icon: 'calendar', run: openClock },
     { id: 'setup', icon: 'setup', run: openSetup },
+    { id: 'find', icon: 'find', run: searchThenFail(t('find.title'), 'find.progress', 'find.fail') },
+    { id: 'help', icon: 'book2', run: () => errorBox(t('help.fail'), t('help.title')) },
   ];
 }

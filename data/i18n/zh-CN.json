@@ -161,5 +161,12 @@
   "download.fail": "下载未能完成：连接被中断。",
   "progress.cancel": "取消",
   "docs.f4": "图片",
-  "empty.title": "目录为空"
+  "empty.title": "目录为空",
+  "idesk.find": "查找文件",
+  "idesk.help": "帮助",
+  "find.title": "查找文件",
+  "find.progress": "正在搜索……",
+  "find.fail": "搜索完成。\n\n没有找到符合条件的文件。",
+  "help.title": "帮助",
+  "help.fail": "无法打开帮助文件。\n\n找不到“bn.hlp”。"
 }
