@@ -40,3 +40,6 @@ export function relText(s, { clamp } = {}) {
   if (off > 0) off = clamp ?? off - 1440;
   return stamp(off, m[1].startsWith('JT'));
 }
+
+// 某个真实时间戳，写成 “今天 HH:MM”（事件发生时记下的时间用它）
+export const stampMs = (ms) => stamp(Math.round((ms - startDate().getTime()) / 60000), false);

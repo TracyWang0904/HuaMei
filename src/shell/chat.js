@@ -1,4 +1,4 @@
-import { relText } from '../core/clock.js';
+import { relText, stampMs } from '../core/clock.js';
 import { h } from '../ui/dom.js';
 import { openWindow } from '../ui/window.js';
 import { t } from '../core/i18n.js';
@@ -38,7 +38,7 @@ export function openChat(thread) {
     msgs.replaceChildren(...ms.flatMap((m) => {
       const out = [];
       if (m.time) {
-        out.push(h('div', { class: 'ctime' }, first ? h('b', {}, t('shell.chat.service')) : null, relText(m.time, { clamp: 1 })));
+        out.push(h('div', { class: 'ctime' }, first ? h('b', {}, t('shell.chat.service')) : null, (m.showWhen?.flag && S.get().flagAt?.[m.showWhen.flag] ? stampMs(S.get().flagAt[m.showWhen.flag]) : relText(m.time, { clamp: 1 }))));
         first = false;
       }
       const mine = m.from === me;

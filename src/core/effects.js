@@ -11,7 +11,7 @@ export function applyEffects(effects = []) {
     for (const e of effects) {
       if (e.unlockPlace && !s.unlockedPlaces.includes(e.unlockPlace)) s.unlockedPlaces.push(e.unlockPlace);
       if (e.login && !s.loggedIn.includes(e.login)) s.loggedIn.push(e.login);
-      if (e.flag && !s.flags.includes(e.flag)) s.flags.push(e.flag);
+      if (e.flag && !s.flags.includes(e.flag)) { s.flags.push(e.flag); (s.flagAt ??= {})[e.flag] = Date.now(); }
       if (e.giveItem && !s.items.some((i) => i.id === e.giveItem.id)) {
         s.items.push({ id: e.giveItem.id, name: e.giveItem.name });
         if (e.giveItem.word) later.push(() => collectWord(e.giveItem.word, e.giveItem.source ?? '道具'));
