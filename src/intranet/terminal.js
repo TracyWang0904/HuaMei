@@ -1,4 +1,5 @@
 import { h, richText } from '../ui/dom.js';
+import { icon } from '../ui/icons.js';
 import { t } from '../core/i18n.js';
 import * as S from '../core/state.js';
 import { places, gameMap } from '../core/data.js';
@@ -36,7 +37,12 @@ export function terminalBody(placeId) {
   const render = () => {
     sig = signature(place);
     const list = place.hotspots.filter(visible);
-    root.replaceChildren(h('div', { class: 'hotspots' }, list.map((hs) => hotspotButton(place, hs, render))));
+    root.replaceChildren(
+      h('div', { class: 'exp-bar' },
+        h('span', { class: 'exp-nav' }, '←'), h('span', { class: 'exp-nav dis' }, '→'),
+        h('span', { class: 'exp-addr' }, `\\\\BN\\${place.name}\\`), h('span', { class: 'exp-nav' }, '≡')),
+      h('div', { class: 'exp-grid' }, list.map((hs) => fileIcon(place, hs, render))),
+      h('div', { class: 'exp-status' }, t('shell.exp.count', { n: list.length })));
   };
   render();
   const off = on('state', () => {
@@ -95,8 +101,16 @@ function openChoice(hs, rerender) {
   });
 }
 
-function hotspotButton(place, hs, rerender) {
+// 资源管理器里的一个“文件”：图标 + 名字。资料是文本文件，工作站是电脑，门禁和锁是钥匙
+const FILE_ICON = { doc: 'file-text', computer: 'computer', puzzle: 'key', choice: 'warning', goto: 'folder-open' };
+// 资料显示成文本文件名：“公示 · 值班表” → 公示_值班表.txt
+const fileName = (hs, done) => {
+  const label = done && hs.solvedLabel ? hs.solvedLabel : hs.label;
+  return hs.type === 'doc' ? `${label.replace(/\s*[·・]\s*/g, '_')}.txt` : label;
+};
+function fileIcon(place, hs, rerender) {
   const done = isDone(hs);
-  return h('button', { type: 'button', class: 'btn hotspot' + (done ? ' done' : ''), onclick: () => activate(place, hs, rerender) },
-    done && hs.solvedLabel ? hs.solvedLabel : hs.label);
+  return h('button', { type: 'button', class: 'exp-file' + (done ? ' done' : ''), onclick: () => activate(place, hs, rerender) },
+    icon(hs.icon ?? FILE_ICON[hs.type] ?? 'file-text', 44),
+    h('span', {}, fileName(hs, done)));
 }

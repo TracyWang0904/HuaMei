@@ -400,3 +400,142 @@ body:not(.in-intranet) .xwin { display: none; }
 .ans .ptext { margin: 10px 0; line-height: 1.8; } .afoot { display: flex; gap: 18px; font-size: 13px; color: var(--sub); } .vote { padding: 0 10px; border-radius: 4px; background: #e3f1fc; color: var(--blue); }
 .stats { display: flex; gap: 8px; margin-top: 10px; text-align: center; } .stats div { flex: 1; display: flex; flex-direction: column; font-size: 12px; color: var(--sub); } .stats b { font-size: 16px; color: var(--ink); }
 .rel { list-style: none; margin: 0; padding: 0; } .rel li { padding: 5px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--blue); }
+
+/* —— 内网窗口按钮：最小化、最大化、关闭（素材里的样子）—— */
+.xwin .titlebar { gap: 2px; }
+.xwin .titlebar .title { margin-left: 3px; }
+.tb-min, .tb-max { position: relative; }
+.tb-min i, .tb-max i { position: absolute; display: block; pointer-events: none; }
+.tb-min i { left: 4px; bottom: 3px; width: 8px; height: 2px; background: #000; }
+.tb-max i { left: 3px; top: 2px; width: 10px; height: 9px; border: 1px solid #000; border-top-width: 2px; box-sizing: border-box; }
+.xwin.minimized { display: none; }
+.xwin.maximized { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - 36px) !important; max-height: none; }
+
+/* —— 内网任务栏与 START 菜单 —— */
+body:not(.in-intranet) .itask { display: none; }
+.itask { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; height: 36px; display: flex; align-items: center; gap: 6px; padding: 3px 4px; background: var(--face); box-shadow: inset 0 2px 0 var(--hi); }
+.itask .sp { flex: 1; }
+.tb-start { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; font-size: 15px; letter-spacing: 1px; }
+.tb-start.on { box-shadow: var(--pressed); }
+.tb-quick { display: flex; gap: 2px; padding: 0 6px; margin-left: 2px; border-left: 2px groove #fff; }
+.tb-quick button { padding: 2px 4px; border: 0; background: none; }
+.tb-quick button:hover { box-shadow: var(--raised); }
+.tb-wins { display: flex; gap: 4px; min-width: 0; margin-left: 4px; }
+.tb-win { display: inline-flex; align-items: center; gap: 6px; max-width: 170px; min-height: 28px; padding: 0 10px; text-align: left; }
+.tb-win span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tb-win.on { box-shadow: var(--pressed); background: repeating-conic-gradient(var(--face) 0 25%, #fff 0 50%) 0 0 / 2px 2px; font-weight: bold; }
+.itask .tray { padding: 4px 12px; box-shadow: var(--field); background: var(--face); }
+.startmenu { position: absolute; left: 3px; bottom: 36px; min-width: 210px; display: flex; background: var(--face); box-shadow: var(--window); padding: 3px; }
+.sm-banner { width: 26px; background: linear-gradient(#1a1ab0, #5a5ae0); color: #fff; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+.sm-banner span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: bold; letter-spacing: 3px; }
+.sm-list, .sm-sub { list-style: none; margin: 0; padding: 2px; flex: 1; }
+.sm-list li, .sm-sub li { position: relative; }
+.sm-list button, .sm-sub button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 5px 10px 5px 8px; border: 0; background: none; color: #000; font: inherit; text-align: left; }
+.sm-list button:hover:not(:disabled), .sm-sub button:hover:not(:disabled), .sm-floor.on > button { background: var(--navy); color: #fff; }
+.sm-list button:disabled, .sm-sub button:disabled { color: var(--sh); }
+.sm-list .arr { margin-left: auto; font-style: normal; }
+.sm-list .sep { height: 0; margin: 3px 2px; border-top: 1px solid var(--sh); border-bottom: 1px solid var(--hi); }
+.sm-sub { position: absolute; left: 100%; bottom: -3px; min-width: 190px; background: var(--face); box-shadow: var(--window); padding: 3px; }
+.idesk { position: absolute; left: 0; top: 0; bottom: 36px; padding: 16px 14px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 16px; }
+.dicon2 { width: 84px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; border: 0; background: none; color: #fff; text-shadow: 1px 1px 0 #000; font: inherit; }
+.dicon2:focus-visible, .dicon2:active { outline: 1px dotted #fff; background: rgba(0,0,128,.55); }
+.ibar { height: 36px; }
+.sm-list button, .sm-sub button { justify-content: flex-start; }
+.sm-sub span { white-space: nowrap; }
+
+/* —— 终端 = 资源管理器窗口 —— */
+.term-page { display: flex; flex-direction: column; gap: 4px; min-height: 280px; }
+.exp-bar { display: flex; align-items: center; gap: 4px; }
+.exp-nav { width: 24px; height: 22px; text-align: center; line-height: 20px; background: var(--face); box-shadow: var(--raised); font-weight: bold; }
+.exp-nav.dis { color: var(--sh); }
+.exp-addr { flex: 1; min-width: 0; padding: 2px 8px; background: #fff; box-shadow: var(--field); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.exp-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, 124px); grid-auto-rows: min-content; gap: 6px 4px; padding: 12px 10px; min-height: 230px; background: #fff; box-shadow: var(--field); align-content: start; }
+.exp-file { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 0; background: none; color: #000; font: inherit; line-height: 1.3; text-align: center; }
+.exp-file span:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
+.exp-file:hover span:last-child, .exp-file:focus-visible span:last-child { background: var(--navy); color: #fff; outline: 1px dotted #ff0; }
+.exp-file.done { opacity: .6; }
+.exp-status { padding: 2px 8px; box-shadow: var(--field); font-size: 12px; }
+
+/* —— 资料 = 记事本窗口 —— */
+.notes .xbody { padding: 0; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.np { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.np-menu { display: flex; gap: 16px; align-items: center; padding: 2px 8px; }
+.np-flip { margin-left: auto; padding: 0 10px; border: 0; background: var(--face); box-shadow: var(--raised); font: inherit; }
+.np .paper { flex: 1; margin: 0; max-height: none; min-height: 0; padding: 12px 14px; line-height: 1.7; }
+.xwin .rich { display: inline; }
+
+/* —— 工作站窗口 —— */
+.xwin.appwin { position: fixed; width: auto; display: flex; flex-direction: column; }
+.appwin .xbody { display: flex; padding: 0; flex: 1; min-height: 0; margin-top: 3px; }
+.appwin .appwin-body { margin-top: 0; width: 100%; }
+.wswin .xbody { padding: 6px; }
+.wlogin { display: flex; flex-direction: column; gap: 10px; padding: 6px 4px; }
+.wl-row { display: flex; gap: 16px; align-items: flex-start; }
+.wl-main { flex: 1; min-width: 0; }
+.wlogin .lockwall { margin: 0; background: #fff; color: #000; }
+.wlogin .lockwall .word { color: #0000c0; }
+.tb-wins { flex: 1; overflow: hidden; }
+.itask .sp { flex: 0; }
+
+/* —— 内网桌面：图标网格（图标和文字沿中轴对齐）—— */
+.idesk { display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 96px); grid-auto-columns: 96px; align-content: start; justify-content: start; gap: 4px 6px; padding: 14px 10px; }
+.dicon2 { width: 96px; height: 96px; box-sizing: border-box; padding: 4px 2px; gap: 6px; justify-content: flex-start; align-items: center; text-align: center; cursor: default; }
+.dicon2 .di-ico { height: 48px; width: 48px; display: flex; align-items: center; justify-content: center; }
+.dicon2 .di-name { display: block; max-width: 100%; line-height: 1.25; overflow-wrap: anywhere; padding: 0 2px; }
+.dicon2.sel .di-name, .dicon2:focus-visible .di-name { background: var(--navy); outline: 1px dotted #ff0; text-shadow: none; }
+.dicon2:focus-visible, .dicon2:active { outline: 0; background: none; }
+
+/* —— 任务栏：START 按钮不收缩；窗口按钮挤时才变窄 —— */
+.tb-start { flex: none; min-width: 92px; justify-content: center; }
+.tb-start .ico { flex: none; }
+.tb-wins { flex: 1; min-width: 0; margin-left: 6px; overflow: hidden; }
+.tb-win { flex: 0 1 150px; min-width: 64px; }
+.tb-win .ico { flex: none; }
+.itask .tray { flex: none; margin-left: auto; }
+
+/* —— START 菜单（Win95：左侧竖条、大图标、右侧展开）—— */
+.startmenu { min-width: 230px; padding: 3px 3px 3px 0; }
+.sm-banner { width: 32px; margin-right: 2px; background: #808080; align-items: flex-end; padding-bottom: 10px; }
+.sm-banner span { font-size: 22px; letter-spacing: 2px; color: #dcdcdc; }
+.sm-list { padding: 2px 0; }
+.sm-list > li > button { padding: 6px 14px 6px 8px; min-height: 40px; font-size: 15px; }
+.sm-sub { bottom: auto; top: -3px; min-width: 200px; max-height: calc(100vh - 110px); overflow: auto; }
+.sm-sub button { min-height: 28px; padding: 4px 12px 4px 8px; }
+
+/* —— 笔记本窗口（p4：白纸、黑色装订孔、蓝羽毛笔）里的图标背景保持浅色 —— */
+
+/* —— 门禁与传感器：终端屏幕（黑蓝底、绿色像素字、灰色滚动条）—— */
+.termwin .appwin-body { background: #141420; box-shadow: var(--field); color: #66ff3a; }
+.termwin .entry { background: transparent; color: #66ff3a; padding: 14px 20px; line-height: 1.7; scrollbar-width: auto; }
+.termwin .entry h3 { margin: 0 0 6px; color: #66ff3a; font-weight: normal; }
+.termwin .entry .word, .termwin .entry button.word { color: #ffe14d; background: none; text-shadow: none; text-decoration: underline dotted; }
+.termwin .entry-list { background: #0d0d18; box-shadow: none; border-right: 1px solid #2d6b1f; }
+.termwin .entry-list button { color: #66ff3a; }
+.termwin .entry-list button.sel { background: #66ff3a; color: #141420; }
+.termwin .entry::-webkit-scrollbar { width: 20px; background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+.termwin .entry::-webkit-scrollbar-thumb { background: var(--face); box-shadow: var(--raised); }
+.termwin .entry::-webkit-scrollbar-button { background: var(--face); box-shadow: var(--raised); height: 20px; }
+.termwin .entry::-webkit-scrollbar-corner { background: var(--face); }
+
+/* —— 内网里的存档窗口：换成灰色千禧年样子 —— */
+.xwin .setwin { padding: 8px; gap: 8px; }
+.xwin .setwin .btn { background: var(--face); color: #000; border: 0; border-radius: 0; box-shadow: var(--raised); padding: 3px 14px; font-size: inherit; }
+.xwin .setwin textarea { background: #fff; color: #000; border-radius: 0; box-shadow: var(--field); font-size: inherit; }
+.xwin .setwin .msg { color: #000; font-size: inherit; }
+
+/* —— 互动小窗口：进度条、播放器、时钟 —— */
+.msg-row p { white-space: pre-line; }
+.progress .pbar { margin: 4px 14px 10px; height: 20px; padding: 2px; background: #fff; box-shadow: var(--field); }
+.progress .pfill { height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--navy) 0 10px, transparent 10px 12px); transition: width .12s linear; }
+.progress .msg-row { min-width: 260px; }
+.player { display: flex; flex-direction: column; gap: 4px; }
+.player .screen { height: 210px; background: #000; box-shadow: var(--field); }
+.pctl { display: flex; align-items: center; gap: 8px; padding: 2px; }
+.pctl .btn { min-width: 0; padding: 2px 10px; }
+.pctl .seek { flex: 1; height: 10px; background: #fff; box-shadow: var(--field); position: relative; }
+.pctl .seek b { position: absolute; left: 0; top: -3px; width: 8px; height: 14px; background: var(--face); box-shadow: var(--raised); }
+.clockwin { display: flex; align-items: center; gap: 14px; padding: 10px 8px; }
+.bigclock { margin: 0; font-size: 18px; }
+
+/* 报纸站点里的 .ico 会自动靠右，内网的图标不能受影响（否则图标和文字不在中轴上） */
+.xwin .ico, .intranet .ico, .itask .ico, .startmenu .ico, .modal-win .ico { margin-left: 0; }

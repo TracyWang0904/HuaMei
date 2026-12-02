@@ -4,7 +4,7 @@ import { t } from '../core/i18n.js';
 import { exportSave, importSave, clear } from '../core/storage.js';
 import * as S from '../core/state.js';
 
-export function openSavePanel(onChanged) {
+export function openSavePanel(onChanged, kind = 'flat') {
   const box = h('textarea', { placeholder: t('save.import.prompt') });
   const msg = h('p', { class: 'msg' });
   const body = [
@@ -18,5 +18,5 @@ export function openSavePanel(onChanged) {
       } }, t('save.clear'))),
     box, msg,
   ];
-  openWindow({ id: 'settings', title: t('shell.app.settings'), body: h('div', { class: 'setwin' }, body), kind: 'flat', className: 'setpanel', width: 460 });
+  openWindow({ id: 'settings', title: t('shell.app.settings'), body: h('div', { class: 'setwin' }, body), kind, className: 'setpanel', width: 460 });
 }

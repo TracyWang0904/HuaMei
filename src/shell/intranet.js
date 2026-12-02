@@ -5,9 +5,13 @@ import { t } from '../core/i18n.js';
 import * as S from '../core/state.js';
 import { on } from '../core/events.js';
 import { nowString } from '../core/clock.js';
-import { places, shell } from '../core/data.js';
+import { places, shell, gameMap } from '../core/data.js';
+import { deskItems, confirmBox } from '../intranet/toys.js';
+import { openSavePanel } from '../ui/save-panel.js';
 import { puzzlePanel } from '../puzzle/puzzle-panel.js';
-import { portalList, terminalBody } from '../intranet/terminal.js';
+import { terminalBody } from '../intranet/terminal.js';
+import { createTaskbar } from '../intranet/taskbar.js';
+import { icon } from '../ui/icons.js';
 import { openNotebook } from '../notebook/notebook-ui.js';
 
 // 在浏览器里输入内网链接后，整块屏幕换成 BN内网：先是黑底绿字的接入页，登录后是千禧年桌面 + 门户。
@@ -25,36 +29,36 @@ export function enterIntranet() {
 
 export function leaveIntranet() {
   layer?.remove(); layer = null;
+  task?.destroy(); task = null;
+  document.querySelectorAll('.xwin, .modal-overlay').forEach((el) => el.remove());
   document.body.classList.remove('in-intranet');
 }
 
+let task = null;
 function render() {
   if (!layer) return;
-  const clock = h('span', { class: 'tray' }, nowString());
-  const bar = h('div', { class: 'ibar' },
-    h('button', { type: 'button', class: 'btn', onclick: openNotebook }, t('shell.intranet.nb')),
-    h('span', { class: 'sp' }),
-    h('button', { type: 'button', class: 'btn', onclick: leaveIntranet }, t('shell.intranet.leave')),
-    clock);
   layer.className = 'intranet ' + (loggedIn() ? 'desk' : 'login');
-  layer.replaceChildren(loggedIn() ? portal() : loginPage(), bar);
+  if (!loggedIn()) {
+    const bar = h('div', { class: 'ibar' }, h('span', { class: 'sp' }), h('button', { type: 'button', class: 'btn', onclick: leaveIntranet }, t('shell.intranet.leave')));
+    layer.replaceChildren(loginPage(), bar);
+    return;
+  }
+  layer.replaceChildren(h('div', { class: 'idesk' }, deskItems({ openNotebook, openShare }).map((it) =>
+    h('button', { type: 'button', class: 'dicon2', onclick: (e) => { selectIcon(e.currentTarget); it.run(); } },
+      h('span', { class: 'di-ico' }, icon(it.icon, 48)), h('span', { class: 'di-name' }, t(`idesk.${it.id}`))))));
+  if (!task) { task = createTaskbar({ onConnect: connect, onSave: () => openSavePanel(() => location.reload(), 'win98'), onLeave: askLeave }); document.body.append(task.el); }
 }
+
+const selectIcon = (el) => { document.querySelectorAll('.dicon2.sel').forEach((x) => x.classList.remove('sel')); el.classList.add('sel'); };
+const askLeave = () => confirmBox({ title: t('leave.title'), text: t('leave.text'), onYes: leaveIntranet });
+// 我的电脑里的“BN共享盘”：打开最近连接的终端，没连过就打开第一个可进的
+let lastPlace = null;
+const openShare = () => connect(lastPlace ?? gameMap.floors.flatMap((f) => f.places).find((p) => p.initial).id);
 
 function loginPage() {
   return h('div', { class: 'ilogin' },
     h('p', { class: 'ititle' }, t('shell.intranet.title')),
     puzzlePanel(shell.intranet.login, { terminal: true, onSolved: () => setTimeout(render, 700) }));
-}
-
-// BN内网门户：终端列表，有权限的才能点
-function portal() {
-  const body = h('div', { class: 'portal' });
-  const draw = () => body.replaceChildren(portalList(connect));
-  const off = on('state', () => { if (body.isConnected) draw(); else off(); });
-  draw();
-  return h('div', { class: 'win98 iportal' },
-    h('div', { class: 'titlebar' }, h('span', { class: 'title' }, t('shell.portal.title'))),
-    h('div', { class: 'xbody' }, body));
 }
 
 // 接入终端：弹一个小窗口“正在接入……”，然后切到该终端
@@ -67,5 +71,6 @@ export function connect(placeId) {
 }
 
 export function openTerminal(placeId) {
-  openWindow({ id: `term-${placeId}`, title: t('shell.term.title', { name: places[placeId].name }), body: terminalBody(placeId), width: 460 });
+  lastPlace = placeId;
+  openWindow({ id: `term-${placeId}`, title: t('shell.term.title', { name: places[placeId].name }), iconName: 'folder-open', body: terminalBody(placeId), width: 560 });
 }
