@@ -19,15 +19,29 @@ import { openNotebook } from '../notebook/notebook-ui.js';
 let layer = null;
 const loggedIn = () => S.get().solved.includes(shell.intranet.login.id);
 
-export function enterIntranet() {
-  if (layer?.isConnected) return;
-  document.body.classList.add('in-intranet');
-  layer = h('div', { class: 'intranet' });
-  document.body.append(layer);
-  render();
+// 换屏：先渐隐成黑屏，换完内容再渐现
+function fadeSwitch(change) {
+  const veil = h('div', { class: 'ifade' });
+  document.body.append(veil);
+  setTimeout(() => {
+    change();
+    veil.classList.add('out');
+    setTimeout(() => veil.remove(), 900);
+  }, 700);
 }
 
-export function leaveIntranet() {
+export function enterIntranet() {
+  if (layer?.isConnected) return;
+  fadeSwitch(() => {
+    document.body.classList.add('in-intranet');
+    layer = h('div', { class: 'intranet' });
+    document.body.append(layer);
+    render();
+  });
+}
+
+export function leaveIntranet() { fadeSwitch(closeIntranet); }
+function closeIntranet() {
   layer?.remove(); layer = null;
   task?.destroy(); task = null;
   document.querySelectorAll('.xwin, .modal-overlay').forEach((el) => el.remove());
@@ -39,7 +53,7 @@ function render() {
   if (!layer) return;
   layer.className = 'intranet ' + (loggedIn() ? 'desk' : 'login');
   if (!loggedIn()) {
-    const bar = h('div', { class: 'ibar' }, h('span', { class: 'sp' }), h('button', { type: 'button', class: 'btn', onclick: leaveIntranet }, t('shell.intranet.leave')));
+    const bar = h('div', { class: 'ibar' }, h('button', { type: 'button', class: 'btn', onclick: openNotebook }, t('shell.intranet.nb')), h('span', { class: 'sp' }), h('button', { type: 'button', class: 'btn', onclick: leaveIntranet }, t('shell.intranet.leave')));
     layer.replaceChildren(loginPage(), bar);
     return;
   }
@@ -58,12 +72,12 @@ const openShare = () => connect(lastPlace ?? gameMap.floors.flatMap((f) => f.pla
 function loginPage() {
   return h('div', { class: 'ilogin' },
     h('p', { class: 'ititle' }, t('shell.intranet.title')),
-    puzzlePanel(shell.intranet.login, { terminal: true, onSolved: () => setTimeout(render, 700) }));
+    puzzlePanel(shell.intranet.login, { terminal: true, onSolved: () => setTimeout(() => fadeSwitch(render), 500) }));
 }
 
 // 接入终端：弹一个小窗口“正在接入……”，然后切到该终端
 export function connect(placeId) {
-  if (!layer) enterIntranet();
+  if (!layer?.isConnected) { enterIntranet(); return setTimeout(() => connect(placeId), 1800); }
   const name = places[placeId].name;
   const m = openModal({ title: t('shell.portal.title'), className: 'msgbox', closable: false,
     body: h('div', { class: 'msg-row' }, h('p', {}, t('shell.connecting', { name }))) });
