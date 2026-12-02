@@ -1,3 +1,4 @@
+import { relText } from '../core/clock.js';
 import { h, richText } from '../ui/dom.js';
 import { openWindow } from '../ui/window.js';
 import { t } from '../core/i18n.js';
@@ -63,9 +64,9 @@ export function openBrowser() {
         h('div', { class: 'smain' },
           h('div', { class: 'hero', role: 'link', onclick: (e) => { if (e.target.closest('.word')) return; article = top.id; render(); } },
             h('span', { class: 'chip' }, top.tag), h('b', {}, richText(top.title, { source: t('shell.src.news') })),
-            h('span', { class: 'sub' }, `${top.source} · ${top.time} · ${top.reads}阅读`)),
+            h('span', { class: 'sub' }, `${top.source} · ${relText(top.time)} · ${top.reads}阅读`)),
           h('div', { class: 'ncards' }, rest.map((x) => h('div', { class: 'ncard' },
-            h('span', { class: 'chip' }, x.tag), h('b', {}, x.title), h('span', { class: 'sub' }, `${x.source} · ${x.time}`))))),
+            h('span', { class: 'chip' }, x.tag), h('b', {}, x.title), h('span', { class: 'sub' }, `${x.source} · ${relText(x.time)}`))))),
         h('aside', { class: 'sside' },
           h('div', { class: 'scard' }, h('h4', {}, N.marketTitle),
             h('table', { class: 'market' }, N.market.map((m) => h('tr', {}, h('td', {}, m.n), h('td', {}, m.p), h('td', { class: m.d.startsWith('-') ? 'dn' : m.d === '+0.0%' ? '' : 'up' }, m.d))))),
@@ -82,7 +83,7 @@ export function openBrowser() {
         h('div', { class: 'scard art' },
           h('span', { class: 'chip' }, it.tag),
           h('h1', {}, richText(it.title, { source: t('shell.src.news') })),
-          h('div', { class: 'sub' }, `${it.source} · ${it.time} · ${it.reads}阅读`),
+          h('div', { class: 'sub' }, `${it.source} · ${relText(it.time)} · ${it.reads}阅读`),
           h('div', { class: 'ptext' }, richText(it.body, { source: t('shell.src.news') }))),
         h('div', { class: 'scard' }, h('h4', {}, t('shell.news.comments')),
           h('ul', { class: 'cmts' }, it.comments.map((c) => h('li', {}, avt(), h('div', {}, h('div', { class: 'sub' }, who(c.from)), h('div', {}, c.text)))))))));
@@ -119,7 +120,7 @@ export function openBrowser() {
     const heart = h('button', { type: 'button', class: 'ico heart', 'aria-label': 'like' }, '♡');
     heart.onclick = () => { heart.classList.toggle('on'); heart.textContent = heart.classList.contains('on') ? '♥' : '♡'; };
     return h('div', { class: 'fcard' },
-      h('div', { class: 'frow' }, avt(), h('div', { class: 'fwho' }, who(x.author), h('span', { class: 'sub' }, t('shell.forum.ago', { ago: x.ago }))), follow),
+      h('div', { class: 'frow' }, avt(), h('div', { class: 'fwho' }, who(x.author), h('span', { class: 'sub' }, t('shell.forum.ago', { ago: relText(x.ago) }))), follow),
       h('b', { class: 'ftitle' }, x.title),
       h('p', { class: 'fsnip' }, x.snippet),
       h('div', { class: 'ffoot' }, h('span', { class: 'freply' }, shell.forum.replyHint), heart, h('span', { class: 'ico' }, '↩')));
@@ -146,7 +147,7 @@ export function openBrowser() {
             h('div', { class: 'tags' }, th.tags.map((x) => h('span', { class: 'chip' }, x))),
             h('h1', {}, th.title),
             h('div', { class: 'ptext' }, richText(th.text, src)),
-            h('div', { class: 'sub' }, `${th.time}`),
+            h('div', { class: 'sub' }, relText(th.time, { clamp: -2 })),
             h('div', { class: 'abtns' }, h('span', { class: 'pbtn' }, '关注问题'), h('span', { class: 'obtn' }, '写回答'), h('span', { class: 'obtn' }, '邀请回答'))),
           h('div', { class: 'allans' }, `${th.posts.length + 1} 个回答`),
           th.posts.map(answer)),

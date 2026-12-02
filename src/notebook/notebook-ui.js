@@ -25,6 +25,6 @@ export function openNotebook() {
   render();
   const off = on('state', render);
   // 记者的电脑上是“备忘录”（macOS 窗口）；进了内网，笔记本仍是千禧年风格的小窗口
-  if (document.body.classList.contains('in-intranet')) openModal({ title: t('notebook.title'), body, className: 'notebook', onClose: off });
+  if (document.body.classList.contains('in-intranet')) openModal({ title: t('notebook.title'), body, className: 'notebook' + (document.querySelector('.intranet.login') ? ' terminal' : ''), onClose: off });
   else openWindow({ id: 'notebook', title: t('shell.app.notebook'), body, kind: 'flat', className: 'notewin', width: 520, onClose: off });
 }

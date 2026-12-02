@@ -545,3 +545,13 @@ body:not(.in-intranet) .itask { display: none; }
 .ifade.out { animation: ifade-out .9s forwards; }
 @keyframes ifade-in { to { opacity: 1; } }
 @keyframes ifade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* —— 接入页（黑绿终端）里的笔记本 —— */
+.modal-win.terminal.notebook { width: min(520px, calc(100% - 32px)); }
+.modal-win.terminal .nb { max-height: 60vh; overflow: auto; }
+.modal-win.terminal .nb h3 { color: #2cff5a; font-weight: normal; }
+.modal-win.terminal .nb h3::before { content: "> "; }
+.modal-win.terminal .nb .paper, .modal-win.terminal .nb ul { background: #000; color: #2cff5a; box-shadow: none; border: 1px solid #2cff5a; border-radius: 0; text-shadow: 0 0 6px rgba(44,255,90,.55); }
+.modal-win.terminal .nb .empty { color: #2cff5a; }
+.modal-win.terminal .nb ::-webkit-scrollbar { width: 10px; background: #000; }
+.modal-win.terminal .nb ::-webkit-scrollbar-thumb { background: #2cff5a; }
