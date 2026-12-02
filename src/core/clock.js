@@ -7,6 +7,7 @@ const START_MIN = 21 * 60 + 40; // 剧本里记者打开电脑的时间
 const DAY = 86400000;
 const pad = (n) => String(n).padStart(2, '0');
 const sod = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+const sessionStart = Date.now(); // 这次打开页面的时刻：资料里写死的“今天 20:36”都以它为基准换算
 const startDate = () => new Date(get().startedAt ?? Date.now());
 // 某个时刻是开局后的第几个自然日（0 = 开局当天）
 const dayIndex = (d) => Math.round((sod(d) - sod(startDate())) / DAY);
@@ -22,8 +23,8 @@ export function nowString() {
 }
 
 // 距开局时刻 min 分钟的那个时刻，写成 “今天 / 昨天 HH:MM”（更早的写成 JT 日期）
-function stamp(min, asJT) {
-  const d = new Date(startDate().getTime() + min * 60000);
+function stamp(min, asJT) { return fmt(new Date(sessionStart + min * 60000), asJT); }
+function fmt(d, asJT) {
   const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
   const back = Math.round((sod(new Date()) - sod(d)) / DAY); // 距离真实的今天几天
   if (!asJT && back === 0) return `今天 ${hm}`;
@@ -42,4 +43,4 @@ export function relText(s, { clamp } = {}) {
 }
 
 // 某个真实时间戳，写成 “今天 HH:MM”（事件发生时记下的时间用它）
-export const stampMs = (ms) => stamp(Math.round((ms - startDate().getTime()) / 60000), false);
+export const stampMs = (ms) => fmt(new Date(ms), false);
