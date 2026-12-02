@@ -34,7 +34,7 @@ export function openWorkstation(computerId) {
     const apps = comp.apps.map(resolveApp);
     const open = (app) => {
       if (app.special === 'notebook') return openNotebook();
-      openWindow({ id: `app-${comp.id}-${app.id}`, title: app.name, iconName: appIcon(app), className: 'appwin', width: 560, height: 380, body: appBody(app, comp) });
+      openWindow({ id: `app-${comp.id}-${app.id}`, title: app.name, iconName: appIcon(app), className: 'appwin' + (app.style === 'terminal' ? ' termwin' : ''), width: 560, height: 380, body: appBody(app, comp) });
     };
     return h('div', { class: 'term-page' },
       h('div', { class: 'exp-bar' }, h('span', { class: 'exp-nav' }, '←'), h('span', { class: 'exp-nav dis' }, '→'),

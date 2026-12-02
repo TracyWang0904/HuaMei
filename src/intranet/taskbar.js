@@ -9,8 +9,8 @@ import { isUnlocked } from './terminal.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
-// 基地内网桌面最下面的任务栏：START（楼层分类 → 终端）、快捷图标、开着的窗口、时钟
-export function createTaskbar({ onConnect, onNotebook, onLeave }) {
+// 基地内网桌面最下面的任务栏：START（切换地点、存档、断开）、开着的窗口、时钟
+export function createTaskbar({ onConnect, onSave, onLeave }) {
   let menuOpen = false, floorOpen = null;
   const menu = h('div', { class: 'startmenu', hidden: true });
   const wins = h('div', { class: 'tb-wins' });
@@ -20,25 +20,27 @@ export function createTaskbar({ onConnect, onNotebook, onLeave }) {
   const timer = setInterval(tick, 5000);
 
   const closeMenu = () => { menuOpen = false; floorOpen = null; menu.hidden = true; start.classList.remove('on'); };
+  // START 菜单只做三件事：切换地点（按楼层展开）、存档/读取、断开连接
   const drawMenu = () => {
     menu.replaceChildren(
-      h('div', { class: 'sm-banner' }, h('span', {}, 'BN内网')),
+      h('div', { class: 'sm-banner' }, h('span', {}, t('start.banner'))),
       h('ul', { class: 'sm-list' },
         gameMap.floors.map((f) => {
           const open = floorOpen === f.id;
           const items = f.places.filter((p) => !p.hidden || isUnlocked(p.id));
           return h('li', { class: 'sm-floor' + (open ? ' on' : '') },
             h('button', { type: 'button', onclick: (e) => { e.stopPropagation(); floorOpen = open ? null : f.id; drawMenu(); } },
-              icon('folder', 22), h('span', {}, f.name), h('i', { class: 'arr' }, '▸')),
+              icon('folder', 32), h('span', {}, f.name), h('i', { class: 'arr' }, '▸')),
             open ? h('ul', { class: 'sm-sub' }, items.map((p) => {
               const ok = isUnlocked(p.id);
               return h('li', {}, h('button', { type: 'button', disabled: !ok, onclick: () => { closeMenu(); onConnect(p.id); } },
-                icon(ok ? 'computer' : 'key', 18), h('span', {}, ok ? p.name : t('portal.locked'))));
+                icon(ok ? 'computer' : 'key', 20), h('span', {}, ok ? p.name : t('portal.locked'))));
             })) : null);
         }),
         h('li', { class: 'sep' }),
-        h('li', {}, h('button', { type: 'button', onclick: () => { closeMenu(); onNotebook(); } }, icon('book', 22), h('span', {}, t('shell.intranet.nb')))),
-        h('li', {}, h('button', { type: 'button', onclick: () => { closeMenu(); onLeave(); } }, icon('computer', 22), h('span', {}, t('shell.intranet.leave'))))));
+        h('li', {}, h('button', { type: 'button', onclick: () => { closeMenu(); onSave(); } }, icon('documents', 32), h('span', {}, t('start.save')))),
+        h('li', { class: 'sep' }),
+        h('li', {}, h('button', { type: 'button', onclick: () => { closeMenu(); onLeave(); } }, icon('computer', 32), h('span', {}, t('start.leave'))))));
   };
 
   const start = h('button', { type: 'button', class: 'btn tb-start', onclick: (e) => {
@@ -46,10 +48,7 @@ export function createTaskbar({ onConnect, onNotebook, onLeave }) {
     menuOpen = !menuOpen; floorOpen = null;
     menu.hidden = !menuOpen; start.classList.toggle('on', menuOpen);
     if (menuOpen) drawMenu();
-  } }, icon('flag', 18), h('b', {}, 'START'));
-
-  const quick = h('div', { class: 'tb-quick' },
-    h('button', { type: 'button', title: t('shell.intranet.nb'), onclick: onNotebook }, icon('book', 20)));
+  } }, icon('flag', 20), h('b', {}, 'START'));
 
   const drawWins = () => {
     wins.replaceChildren(...listWindows().map((w) => {
@@ -65,7 +64,7 @@ export function createTaskbar({ onConnect, onNotebook, onLeave }) {
   document.addEventListener('pointerdown', onDoc);
   document.addEventListener('pointerup', () => setTimeout(drawWins, 0));
 
-  const el = h('div', { class: 'itask' }, menu, start, quick, wins, h('span', { class: 'sp' }), clock);
+  const el = h('div', { class: 'itask' }, menu, start, wins, h('span', { class: 'sp' }), clock);
   const destroy = () => { clearInterval(timer); offWins(); document.removeEventListener('pointerdown', onDoc); el.remove(); };
   return { el, destroy };
 }

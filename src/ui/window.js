@@ -38,7 +38,7 @@ export function openWindow({ id, title, body, kind = 'win98', iconName, classNam
   const n = open.size % 6;
   el.style.width = `min(${width}px, calc(100% - 24px))`;
   if (height) el.style.height = `min(${height}px, calc(100% - 80px))`;
-  el.style.left = `${130 + n * 28}px`;
+  el.style.left = `${(flat ? 130 : 240) + n * 28}px`;
   el.style.top = `${40 + n * 28}px`;
   bringToFront(el);
   el.addEventListener('pointerdown', () => bringToFront(el));

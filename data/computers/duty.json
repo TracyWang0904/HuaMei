@@ -99,6 +99,7 @@
     {
       "id": "access",
       "name": "门禁与传感器",
+      "style": "terminal",
       "entries": [
         {
           "id": "a1",
