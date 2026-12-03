@@ -1,20 +1,16 @@
-// “现在”：用玩家电脑的真实时间（时:分），日期是 JT188.10.17 + 开局以来过了几个自然日。
+// “现在”：用玩家电脑的真实时间（时:分），日期固定为 JT188.10.17（不随真实日期走）。
 // 资料里写死的“今天 20:36”“昨天 21:14”之类，都是按开局时刻 21:40 为基准写的；显示时换算成相对开局时刻的偏移，
 // 再贴到玩家的真实时间上，保证和右上角的时钟对得上。
-import { get } from './state.js';
 
 const START_MIN = 21 * 60 + 40; // 剧本里记者打开电脑的时间
 const DAY = 86400000;
 const pad = (n) => String(n).padStart(2, '0');
 const sod = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 const sessionStart = Date.now(); // 这次打开页面的时刻：资料里写死的“今天 20:36”都以它为基准换算
-const startDate = () => new Date(get().startedAt ?? Date.now());
-// 某个时刻是开局后的第几个自然日（0 = 开局当天）
-const dayIndex = (d) => Math.round((sod(d) - sod(startDate())) / DAY);
 
 export function nowParts() {
   const d = new Date();
-  return { month: 10, day: 17 + dayIndex(d), hour: d.getHours(), minute: d.getMinutes() };
+  return { month: 10, day: 17, hour: d.getHours(), minute: d.getMinutes() };
 }
 
 export function nowString() {
@@ -29,7 +25,7 @@ function fmt(d, asJT) {
   const back = Math.round((sod(new Date()) - sod(d)) / DAY); // 距离真实的今天几天
   if (!asJT && back === 0) return `今天 ${hm}`;
   if (!asJT && back === 1) return `昨天 ${hm}`;
-  return `JT188.10.${pad(17 + dayIndex(d))} ${hm}`;
+  return `JT188.10.${pad(17 - back)} ${hm}`;
 }
 
 // 把资料里写死的时间换成对得上真实时钟的时间。认不出来的原样返回。

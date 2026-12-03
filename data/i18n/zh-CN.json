@@ -168,5 +168,7 @@
   "find.progress": "正在搜索……",
   "find.fail": "搜索完成。\n\n没有找到符合条件的文件。",
   "help.title": "帮助",
-  "help.fail": "无法打开帮助文件。\n\n找不到“bn.hlp”。"
+  "help.fail": "无法打开帮助文件。\n\n找不到“bn.hlp”。",
+  "log.older": "上一页",
+  "log.newer": "下一页"
 }

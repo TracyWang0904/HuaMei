@@ -22,8 +22,11 @@ import book2Png from '/assets/img/ui/book2.png';
 import notesPng from '/assets/img/ui/notes.png';
 import findPng from '/assets/img/ui/find.png';
 import diskPng from '/assets/img/ui/disk.png';
+import mailPng from '/assets/img/ui/mail.png';
+import weatherPng from '/assets/img/ui/weather.png';
+import tasksPng from '/assets/img/ui/tasks.png';
 
-const PNG = { computer: computerPng, folder: folderPng, documents: documentsPng, doc: textfilePng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng, 'file-text': fileTextPng, 'file-image': fileImagePng, 'folder-open': folderOrangePng, trash: recyclePng, globe: globePng, network: networkPng, phone: phonePng, setup: winsetupPng, calendar: calendarPng, film: filmPng, book2: book2Png, notes: notesPng, find: findPng, cd: diskPng, mypics: fileImagePng };
+const PNG = { mail: mailPng, weather: weatherPng, tasks: tasksPng, computer: computerPng, folder: folderPng, documents: documentsPng, doc: textfilePng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng, 'file-text': fileTextPng, 'file-image': fileImagePng, 'folder-open': folderOrangePng, trash: recyclePng, globe: globePng, network: networkPng, phone: phonePng, setup: winsetupPng, calendar: calendarPng, film: filmPng, book2: book2Png, notes: notesPng, find: findPng, cd: diskPng, mypics: fileImagePng };
 
 const S = {
   doc: '<path d="M3.5 1.5h7l3 3v10h-10z" fill="#fff" stroke="#000"/><path d="M10.5 1.5v3h3" fill="#c0c0c0" stroke="#000"/><path d="M5 7.5h6M5 9.5h6M5 11.5h4" stroke="#000080"/>',
@@ -42,7 +45,7 @@ const S = {
 };
 
 // 应用 id → 图标；没有登记的用文档图标
-const BY_APP = { news: 'globe', weather: 'sun', tasks: 'file-text', base: 'computer', access: 'key', mail: 'mail', recycle: 'trash', notebook: 'notes' };
+const BY_APP = { news: 'globe', weather: 'weather', 'weather-live': 'weather', tasks: 'tasks', base: 'computer', access: 'key', mail: 'mail', recycle: 'trash', notebook: 'notes' };
 export const appIcon = (app) => app.icon ?? BY_APP[app.id] ?? 'file-text';
 
 export function icon(name, size = 32) {
