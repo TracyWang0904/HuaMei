@@ -45,8 +45,15 @@ const S = {
 };
 
 // 应用 id → 图标；没有登记的用文档图标
-const BY_APP = { news: 'globe', weather: 'weather', 'weather-live': 'weather', tasks: 'tasks', base: 'computer', access: 'key', mail: 'mail', recycle: 'trash', notebook: 'notes' };
-export const appIcon = (app) => app.icon ?? BY_APP[app.id] ?? 'file-text';
+const BY_APP = {
+  'news-0622': 'globe', 'weather-live': 'weather', tasks: 'tasks', schedule: 'calendar', mail: 'mail', recycle: 'trash', notebook: 'notes',
+  base: 'computer', access: 'key', dutylog: 'book2',
+  db: 'find', dorm: 'folder-open', mailreg: 'documents', memo: 'notes', board: 'setup',
+  map: 'file-image', files: 'folder', office: 'phone', telegram: 'network', code: 'key', recv: 'network',
+  records: 'cd', events: 'book2', log: 'book2', pod: 'film', music: 'cd', diary: 'notes',
+  exam: 'find', remains: 'warning', stock: 'documents',
+};
+export const appIcon = (app) => app.icon ?? BY_APP[app.id] ?? 'doc';
 
 export function icon(name, size = 32) {
   const el = document.createElement('span');
