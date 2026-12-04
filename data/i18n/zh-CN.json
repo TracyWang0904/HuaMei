@@ -15,8 +15,7 @@
   "warn.body": "本作含有死亡、战争、自杀、\n遗体与肢体残骸的描写。",
   "warn.tap": "点击任意处继续",
   "notebook.title": "笔记本",
-  "notebook.words": "收录的词",
-  "notebook.items": "道具",
+  "notebook.items": "凭证",
   "notebook.empty": "（空）",
   "doc.flip": "翻转",
   "ws.title": "BN内网工作站",
@@ -170,5 +169,8 @@
   "help.title": "帮助",
   "help.fail": "无法打开帮助文件。\n\n找不到“bn.hlp”。",
   "log.older": "上一页",
-  "log.newer": "下一页"
+  "log.newer": "下一页",
+  "notebook.first": "第一页",
+  "log.prev": "上一页",
+  "log.next": "下一页"
 }

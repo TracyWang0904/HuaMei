@@ -49,9 +49,9 @@ const S = {
 
 // 应用 id → 图标；没有登记的用文档图标
 const BY_APP = {
-  'news-0622': 'globe', 'weather-live': 'weather', tasks: 'tasks', schedule: 'calendar', mail: 'mail', recycle: 'trash', notebook: 'notes',
+  'news-0622': 'globe', 'weather-live': 'weather', tasks: 'tasks', schedule: 'calendar', mail: 'mail', im: 'network', recycle: 'trash', notebook: 'notes',
   base: 'computer', access: 'key', dutylog: 'book2',
-  db: 'find', dorm: 'folder-open', mailreg: 'documents', memo: 'notes', board: 'setup',
+  db: 'find', dorm: 'documents', mailreg: 'documents', memo: 'notes', board: 'setup',
   map: 'file-image', files: 'folder', office: 'phone', telegram: 'network', code: 'key', recv: 'network',
   records: 'project', events: 'book2', log: 'book2', pod: 'film', music: 'music', diary: 'notes',
   exam: 'find', remains: 'warning', stock: 'documents',
