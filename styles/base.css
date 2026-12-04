@@ -582,3 +582,37 @@ body:not(.in-intranet) .itask { display: none; }
 .dp-page { flex: 1; min-height: 0; overflow: auto; line-height: 1.8; }
 .dp-page h4 { margin: 0 0 6px; font-size: 1em; border-bottom: 1px solid var(--sh); }
 .dp-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 6px; white-space: nowrap; }
+
+/* 笔记本：和日志同一版式，左边是页，右边是内容 */
+.modal-win.notebook, .modal-win.terminal.notebook { width: min(620px, calc(100% - 32px)); }
+.nb.logbook { display: flex; flex-direction: column; gap: 4px; height: min(360px, 62vh); }
+.nb.logbook .lg-side { width: 156px; }
+.nb.logbook .lg-side button { white-space: normal; }
+.nb.logbook .lg-main { flex: 1; min-width: 0; overflow: auto; color: #000; }
+.nb.logbook .lg-main h3 { margin: 0 0 6px; font-size: 1em; }
+.nb.logbook .lg-main ul { margin: 0; padding: 0 0 0 20px; background: none; box-shadow: none; border: 0; }
+.nb.logbook .lg-main .paper { margin: 0; padding: 0; background: none; box-shadow: none; border: 0; max-height: none; white-space: pre-wrap; }
+/* 记者电脑上的备忘录 */
+.notewin .nb.logbook { padding: 0; gap: 0; }
+.notewin .nb.logbook .exp-bar { padding: 8px 12px; gap: 6px; }
+.notewin .nb.logbook .exp-nav { background: #3a3a3e; color: var(--fg); box-shadow: none; border-radius: 6px; }
+.notewin .nb.logbook .exp-nav:disabled { color: #6b6b70; }
+.notewin .nb.logbook .exp-addr { background: #2a2a2d; color: var(--fg); box-shadow: none; border-radius: 6px; }
+.notewin .nb.logbook .lg-cols { background: #2a2a2d; box-shadow: none; margin: 0 12px 12px; border-radius: 10px; overflow: hidden; }
+.notewin .nb.logbook .lg-side { border-right: 1px solid #44444a; padding: 6px; }
+.notewin .nb.logbook .lg-side button { color: var(--fg); border-radius: 6px; padding: 5px 8px; }
+.notewin .nb.logbook .lg-side button.sel { background: #ffd60a; color: #1c1c1e; }
+.notewin .nb.logbook .lg-main { color: var(--fg); padding: 12px 16px; }
+.notewin .nb.logbook .lg-main h3 { color: #ffd60a; font-size: 13px; font-weight: 600; }
+.notewin .nb.logbook .lg-main ul { padding-left: 18px; }
+.notewin .nb.logbook .lg-main .paper { background: none; color: var(--fg); padding: 0; }
+/* 接入页的黑底绿字 */
+.modal-win.terminal .nb.logbook { max-height: none; overflow: visible; }
+.modal-win.terminal .nb.logbook .exp-nav, .modal-win.terminal .nb.logbook .exp-addr { background: #000; color: #2cff5a; box-shadow: none; border: 1px solid #2cff5a; }
+.modal-win.terminal .nb.logbook .exp-nav:disabled { color: #1c6b2e; border-color: #1c6b2e; }
+.modal-win.terminal .nb.logbook .lg-cols { background: #000; box-shadow: none; border: 1px solid #2cff5a; }
+.modal-win.terminal .nb.logbook .lg-side { border-right: 1px solid #2cff5a; }
+.modal-win.terminal .nb.logbook .lg-side button { color: #2cff5a; }
+.modal-win.terminal .nb.logbook .lg-side button.sel { background: #2cff5a; color: #000; text-shadow: none; }
+.modal-win.terminal .nb.logbook .lg-main { color: #2cff5a; text-shadow: 0 0 6px rgba(44,255,90,.55); }
+.modal-win.terminal .nb.logbook .lg-main ul, .modal-win.terminal .nb.logbook .lg-main .paper { background: none; border: 0; }
