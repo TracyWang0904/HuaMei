@@ -119,7 +119,7 @@
       "type": "choice",
       "id": "leave",
       "label": "离开休息室",
-      "text": "走廊地面的灰上多了几串新踩出来的脚印，不止一双。",
+      "text": "走廊摄像头 · 自动标注：地面灰尘新增足迹，多于一组。",
       "showWhen": {
         "solved": "ch6.monitor"
       },
