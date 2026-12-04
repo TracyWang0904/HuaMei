@@ -25,8 +25,11 @@ import diskPng from '/assets/img/ui/disk.png';
 import mailPng from '/assets/img/ui/mail.png';
 import weatherPng from '/assets/img/ui/weather.png';
 import tasksPng from '/assets/img/ui/tasks.png';
+import musicPng from '/assets/img/ui/music.png';
+import projectPng from '/assets/img/ui/project.png';
+import txtPng from '/assets/img/ui/txt.png';
 
-const PNG = { mail: mailPng, weather: weatherPng, tasks: tasksPng, computer: computerPng, folder: folderPng, documents: documentsPng, doc: textfilePng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng, 'file-text': fileTextPng, 'file-image': fileImagePng, 'folder-open': folderOrangePng, trash: recyclePng, globe: globePng, network: networkPng, phone: phonePng, setup: winsetupPng, calendar: calendarPng, film: filmPng, book2: book2Png, notes: notesPng, find: findPng, cd: diskPng, mypics: fileImagePng };
+const PNG = { music: musicPng, project: projectPng, txt: txtPng, mail: mailPng, weather: weatherPng, tasks: tasksPng, computer: computerPng, folder: folderPng, documents: documentsPng, doc: textfilePng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng, 'file-text': fileTextPng, 'file-image': fileImagePng, 'folder-open': folderOrangePng, trash: recyclePng, globe: globePng, network: networkPng, phone: phonePng, setup: winsetupPng, calendar: calendarPng, film: filmPng, book2: book2Png, notes: notesPng, find: findPng, cd: diskPng, mypics: fileImagePng };
 
 const S = {
   doc: '<path d="M3.5 1.5h7l3 3v10h-10z" fill="#fff" stroke="#000"/><path d="M10.5 1.5v3h3" fill="#c0c0c0" stroke="#000"/><path d="M5 7.5h6M5 9.5h6M5 11.5h4" stroke="#000080"/>',
@@ -50,7 +53,7 @@ const BY_APP = {
   base: 'computer', access: 'key', dutylog: 'book2',
   db: 'find', dorm: 'folder-open', mailreg: 'documents', memo: 'notes', board: 'setup',
   map: 'file-image', files: 'folder', office: 'phone', telegram: 'network', code: 'key', recv: 'network',
-  records: 'cd', events: 'book2', log: 'book2', pod: 'film', music: 'cd', diary: 'notes',
+  records: 'project', events: 'book2', log: 'book2', pod: 'film', music: 'music', diary: 'notes',
   exam: 'find', remains: 'warning', stock: 'documents',
 };
 export const appIcon = (app) => app.icon ?? BY_APP[app.id] ?? 'doc';

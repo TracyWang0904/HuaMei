@@ -102,7 +102,7 @@ function openChoice(hs, rerender) {
 }
 
 // 资源管理器里的一个“文件”：图标 + 名字。资料是文本文件，工作站是电脑，门禁和锁是钥匙
-const FILE_ICON = { doc: 'file-text', computer: 'computer', puzzle: 'key', choice: 'warning', goto: 'folder-open' };
+const FILE_ICON = { doc: 'txt', computer: 'computer', puzzle: 'key', choice: 'warning', goto: 'folder-open' };
 // 资料显示成文本文件名：“公示 · 值班表” → 公示_值班表.txt
 const fileName = (hs, done) => {
   const label = done && hs.solvedLabel ? hs.solvedLabel : hs.label;
