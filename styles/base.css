@@ -569,3 +569,16 @@ body:not(.in-intranet) .itask { display: none; }
 .logbook .lg-side button { display: block; width: 100%; text-align: left; font: inherit; font-size: .9em; color: #000; background: none; border: 0; padding: 3px 6px; white-space: nowrap; }
 .logbook .lg-side button.sel { background: var(--navy); color: #fff; }
 .logbook .lg-main { padding: 10px 14px; line-height: 1.7; }
+
+/* 表格式资料（宿舍分配总表） */
+.dtable { width: 100%; border-collapse: collapse; table-layout: fixed; white-space: normal; line-height: 1.5; }
+.dtable th, .dtable td { border: 1px solid var(--sh); padding: 4px 8px; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
+.dtable th { background: var(--face); font-weight: bold; }
+.dtable th:first-child { width: 76px; }
+.dtable .rich .word { text-align: left; }
+/* 翻页式档案 */
+.entry.paged { display: flex; flex-direction: column; }
+.dpages { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.dp-page { flex: 1; min-height: 0; overflow: auto; line-height: 1.8; }
+.dp-page h4 { margin: 0 0 6px; font-size: 1em; border-bottom: 1px solid var(--sh); }
+.dp-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 6px; white-space: nowrap; }
