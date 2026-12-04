@@ -34,7 +34,7 @@ export function openWorkstation(computerId) {
     const apps = comp.apps.map(resolveApp);
     const open = (app) => {
       if (app.special === 'notebook') return openNotebook();
-      openWindow({ id: `app-${comp.id}-${app.id}`, title: app.name, iconName: appIcon(app), className: 'appwin' + (app.style === 'terminal' ? ' termwin' : ''), width: 560, height: 380, body: appBody(app, comp) });
+      openWindow({ id: `app-${comp.id}-${app.id}`, title: app.name, iconName: appIcon(app), className: 'appwin' + (app.style === 'terminal' ? ' termwin' : ''), width: app.width ?? 560, height: app.height ?? 380, body: appBody(app, comp) });
     };
     return h('div', { class: 'term-page' },
       h('div', { class: 'exp-bar' }, h('span', { class: 'exp-nav' }, '←'), h('span', { class: 'exp-nav dis' }, '→'),
@@ -54,7 +54,7 @@ export function openWorkstation(computerId) {
 function appBody(app, comp) {
   if (app.layout === 'log') return logBody(app, comp);
   const entries = app.entries ?? [];
-  const view = h('div', { class: 'entry' });
+  const view = h('div', { class: 'entry' + (entries.some((e) => e.pages) ? ' paged' : '') });
   let current;
 
   const body = (e) => {
@@ -62,9 +62,10 @@ function appBody(app, comp) {
     // 做过某个操作之后，条目内容换成操作完成后的文字
     let text = (e.actions ?? []).find((a) => done(a.id) && a.doneText)?.doneText ?? e.text;
     for (const extra of e.appendIf ?? []) if (meets(extra.when)) text += `\n${extra.text}`;
+    const source = e.source ?? app.name;
     return [
       e.title ? h('h3', {}, e.title) : null,
-      richText(text, { source: e.source ?? app.name }),
+      e.table ? tableView(e.table, source) : e.pages ? pagesView(e.pages, source) : richText(text, { source }),
       ...(e.actions ?? []).map((a) => {
         if (done(a.id)) return null;
         const btn = h('button', {
@@ -119,4 +120,29 @@ function logBody(app, comp) {
   return h('div', { class: 'appwin-body logbook' },
     h('div', { class: 'exp-bar' }, back, fwd, addr),
     h('div', { class: 'lg-cols' }, side, view));
+}
+
+// 表格式资料：第一列是名字，后面每调整一次多填一格，没有的格子留“—”
+function tableView({ head, rows }, source) {
+  return h('table', { class: 'dtable' },
+    h('thead', {}, h('tr', {}, head.map((x) => h('th', {}, x)))),
+    h('tbody', {}, rows.map((r) => h('tr', {}, head.map((_, i) => h('td', {}, r[i] ? richText(r[i], { source }) : '—'))))));
+}
+
+// 翻页式档案：第一页基本信息，后面是调动记录等
+function pagesView(pages, source) {
+  let i = 0;
+  const page = h('div', { class: 'dp-page' });
+  const prev = h('button', { type: 'button', class: 'btn', onclick: () => go(i - 1) }, `◀ ${t('log.older')}`);
+  const next = h('button', { type: 'button', class: 'btn', onclick: () => go(i + 1) }, `${t('log.newer')} ▶`);
+  const num = h('span', { class: 'dp-num' });
+  const go = (n) => {
+    if (n < 0 || n >= pages.length) return;
+    i = n;
+    page.replaceChildren(h('h4', {}, pages[i].label), richText(pages[i].text, { source }));
+    num.textContent = `${i + 1} / ${pages.length}`;
+    prev.disabled = i === 0; next.disabled = i === pages.length - 1;
+  };
+  go(0);
+  return h('div', { class: 'dpages' }, page, h('div', { class: 'dp-bar' }, prev, num, next));
 }

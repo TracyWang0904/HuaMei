@@ -66,8 +66,8 @@ function openMyComputer(openShare) {
 function openMyDocs() {
   const doc = (k) => () => openDoc({ title: t(`docs.${k}`), text: t(`docs.${k}.text`) }, `toy-${k}`);
   explorer({ id: 'toy-docs', title: t('docs.title'), addr: `C:\\${t('docs.title')}\\`, items: [
-    { icon: 'file-text', label: t('docs.f1'), run: doc('f1') },
-    { icon: 'file-text', label: t('docs.f2'), run: doc('f2') },
+    { icon: 'txt', label: t('docs.f1'), run: doc('f1') },
+    { icon: 'txt', label: t('docs.f2'), run: doc('f2') },
     { icon: 'setup', label: t('docs.f3'), run: () => progressBox({ title: t('download.title'), text: t('download.text', { name: t('docs.f3') }), ms: 3200, onDone: () => errorBox(t('download.fail')) }) },
     { icon: 'mypics', label: t('docs.f4'), run: () => explorer({ id: 'toy-pics', title: t('docs.f4'), addr: `C:\\${t('docs.title')}\\${t('docs.f4')}\\`, items: [] }) },
   ] });

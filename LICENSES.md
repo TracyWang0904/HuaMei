@@ -13,3 +13,4 @@
 
 | assets/img/ui/{notes,recycle,globe,network,phone,winsetup,calendar,film,book2,find}.png | 项目负责人从老 Windows 界面截图里裁出的图标（来源未知，疑似 Windows 95/98 图标，微软版权） | 未知 / 可能是 Microsoft | **未确认** | **未确认**。私下小范围分享可以，公开发布或上架前必须替换 |
 | assets/img/ui/disk.png | 同上 `AI矢量.ai`（光盘 Disk 图标）裁剪导出 | 未知 | **未确认** | **未确认**，同上 || assets/img/ui/{mail,weather,tasks}.png | 项目负责人提供的老 Windows 风格图标截图（站内信、天气、日程）；天气、日程按像素网格重绘放大，站内信去白底 | 未知 / 可能是 Microsoft | **未确认** | **未确认**，同上 |
+| assets/img/ui/{music,project,txt}.png | 项目负责人提供的老 Windows 风格图标截图（音乐、项目记录、文本文件），按像素网格重绘 | 未知 / 可能是 Microsoft | **未确认** | **未确认**，同上 |

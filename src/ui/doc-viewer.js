@@ -16,5 +16,5 @@ export function openDoc(doc, readId) {
   const paper = h('div', { class: 'paper' + (doc.mirror ? ' mirror' : '') }, text);
   const menu = h('div', { class: 'np-menu' }, ...['file', 'edit', 'search', 'help'].map((k) => h('span', {}, t(`doc.menu.${k}`))),
     doc.mirror ? h('button', { type: 'button', class: 'np-flip', onclick: () => paper.classList.toggle('mirror') }, t('doc.flip')) : null);
-  openWindow({ id: `doc-${readId}`, title: doc.title, iconName: 'file-text', className: 'notes', width: 520, height: 340, body: h('div', { class: 'np' }, menu, paper) });
+  openWindow({ id: `doc-${readId}`, title: doc.title, iconName: 'txt', className: 'notes', width: 520, height: 340, body: h('div', { class: 'np' }, menu, paper) });
 }
