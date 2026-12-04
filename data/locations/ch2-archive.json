@@ -5,6 +5,14 @@
   "hotspots": [
     {
       "type": "doc",
+      "id": "pubmemo",
+      "label": "备忘录 · 刘小满（公共）",
+      "title": "备忘录 · 刘小满（公共）",
+      "source": "刘小满的公共备忘录",
+      "text": "[[妞妞三周岁  JT115.05.12]]\n爸爸在山上想你"
+    },
+    {
+      "type": "doc",
       "id": "borrow",
       "label": "档案借阅规定",
       "title": "档案借阅规定",

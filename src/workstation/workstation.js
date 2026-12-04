@@ -10,7 +10,7 @@ import { openNotebook } from '../notebook/notebook-ui.js';
 import { markRead } from '../ui/doc-viewer.js';
 import { logView } from '../ui/logbook.js';
 
-// BN内网工作站：双击电脑图标后弹出一个窗口。先是登录对话框（有锁屏壁纸说明），登录后变成应用图标窗口；
+// BN内网工作站：双击电脑图标后弹出一个窗口。先是登录对话框，登录后变成应用图标窗口；
 // 每个应用再各开一个自己的窗口，和内网桌面的任务栏统一，不再有嵌套的桌面。
 export function openWorkstation(computerId) {
   const comp = computers[computerId];
@@ -20,12 +20,9 @@ export function openWorkstation(computerId) {
 
   function render() { body.replaceChildren(needLogin() ? loginView() : appsView()); }
 
-  // 登录：素材里“Welcome”对话框的样子，钥匙图标 + 输入框。锁屏壁纸（原来摆在桌上的相框、明信片）的说明文字放在上面。
+  // 登录：素材里“Welcome”对话框的样子，钥匙图标 + 输入框。
   function loginView() {
-    const wall = comp.lockscreen
-      ? h('div', { class: 'lockwall' }, comp.lockscreen.title ? h('h3', {}, comp.lockscreen.title) : null, richText(comp.lockscreen.text, { source: comp.lockscreen.source }))
-      : null;
-    return h('div', { class: 'wlogin' }, wall,
+    return h('div', { class: 'wlogin' },
       h('div', { class: 'wl-row' }, h('div', { class: 'wl-main' },
         comp.owner ? h('p', {}, t('ws.owner', { name: comp.owner })) : null,
         puzzlePanel(comp.login, { onSolved: () => { applyEffects([{ login: comp.id }]); setTimeout(render, 500); } }))));

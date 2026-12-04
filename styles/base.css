@@ -261,7 +261,9 @@ input[type=text], textarea { cursor: text; }
 .chat { display: flex; height: 460px; background: #1c1c1e; }
 .clist { width: 250px; flex: none; background: #232326; border-right: 1px solid var(--line); padding: 8px; display: flex; flex-direction: column; gap: 2px; overflow: auto; }
 .csearch { margin: 0 0 6px; padding: 6px 12px; border-radius: 16px; background: #3a3a3d; color: var(--fg2); font-size: 13px; }
-.csearch span { margin-right: 6px; }
+.csearch { display: flex; align-items: center; gap: 7px; }
+.cs-ico { display: flex; }
+.cs-ico svg { width: 16px; height: 16px; }
 .cthread { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; background: none; border: 0; border-radius: 10px; color: inherit; }
 .cthread.on { background: rgba(10,132,255,.85); }
 .cinfo { min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
@@ -317,9 +319,6 @@ body:not(.in-intranet) .xwin { display: none; }
 .intranet.login .ibar { background: #000; box-shadow: none; border-top: 1px solid #2cff5a; }
 .intranet.login .ibar .tray { box-shadow: none; color: #2cff5a; }
 
-.lockwall { margin-bottom: 10px; padding: 6px 10px; background: rgba(0,0,0,.55); color: #fff; box-shadow: var(--field); white-space: pre-wrap; max-width: 90%; }
-.lockwall h3 { margin: 0 0 4px; font-size: 1em; }
-.lockwall .word { color: #9fd0ff; }
 /* 开场内容提示：黑屏红字 */
 .warnscreen { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 0 8vw; text-align: center; color: #e02020; cursor: pointer; outline: none; }
 .warn-text { margin: 0; font-size: clamp(32px, 4.8vw, 64px); line-height: 1.7; white-space: pre-line; }
@@ -472,8 +471,6 @@ body:not(.in-intranet) .itask { display: none; }
 .wlogin { display: flex; flex-direction: column; gap: 10px; padding: 6px 4px; }
 .wl-row { display: flex; gap: 16px; align-items: flex-start; }
 .wl-main { flex: 1; min-width: 0; }
-.wlogin .lockwall { margin: 0; background: #fff; color: #000; }
-.wlogin .lockwall .word { color: #0000c0; }
 .tb-wins { flex: 1; overflow: hidden; }
 .itask .sp { flex: 0; }
 
