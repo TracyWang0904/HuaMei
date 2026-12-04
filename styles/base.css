@@ -558,3 +558,14 @@ body:not(.in-intranet) .itask { display: none; }
 
 /* START 菜单的 display:flex 会盖掉 hidden，导致收不回去 */
 .startmenu[hidden] { display: none; }
+
+/* 日志式应用：地址栏 + 左边日期栏 + 右边当天内容 */
+.appwin-body.logbook { flex-direction: column; background: var(--face); box-shadow: none; padding: 3px; gap: 4px; }
+.logbook .exp-nav { padding: 0; border: 0; font: inherit; font-weight: bold; color: #000; }
+.logbook .exp-nav:disabled { color: var(--sh); }
+.logbook .exp-nav:not(:disabled):active { box-shadow: var(--sunken); }
+.logbook .lg-cols { display: flex; flex: 1; min-height: 0; background: #fff; box-shadow: var(--field); }
+.logbook .lg-side { flex: none; width: 132px; overflow: auto; border-right: 1px solid var(--sh); padding: 2px; scrollbar-width: thin; }
+.logbook .lg-side button { display: block; width: 100%; text-align: left; font: inherit; font-size: .9em; color: #000; background: none; border: 0; padding: 3px 6px; white-space: nowrap; }
+.logbook .lg-side button.sel { background: var(--navy); color: #fff; }
+.logbook .lg-main { padding: 10px 14px; line-height: 1.7; }

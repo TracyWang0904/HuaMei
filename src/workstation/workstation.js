@@ -52,6 +52,7 @@ export function openWorkstation(computerId) {
 //   appendIf    满足条件才追加的一行（比如带走了录音笔才出现的日志）
 //   actions     条目下面的按钮（比如办公桌电子锁的“解锁”），点一次生效
 function appBody(app, comp) {
+  if (app.layout === 'log') return logBody(app, comp);
   const entries = app.entries ?? [];
   const view = h('div', { class: 'entry' });
   let current;
@@ -89,4 +90,33 @@ function appBody(app, comp) {
   if (entries[0]) show(entries[0], btns[0]);
 
   return h('div', { class: 'appwin-body' }, list, view);
+}
+
+// 日志式应用：左边一栏按日期排（最新在上），右边是那天的内容，顶上的左右箭头往前、往后翻
+function logBody(app, comp) {
+  const entries = app.entries ?? [];
+  let idx = 0;
+  const addr = h('span', { class: 'exp-addr' });
+  const back = h('button', { type: 'button', class: 'exp-nav', 'aria-label': t('log.older'), onclick: () => go(idx + 1) }, '←');
+  const fwd = h('button', { type: 'button', class: 'exp-nav', 'aria-label': t('log.newer'), onclick: () => go(idx - 1) }, '→');
+  const view = h('div', { class: 'lg-main entry' });
+  const side = h('div', { class: 'lg-side' }, entries.map((e, i) => h('button', { type: 'button', onclick: () => go(i) }, e.date ?? e.title ?? e.id)));
+  const go = (i) => {
+    if (i < 0 || i >= entries.length) return;
+    idx = i;
+    const e = entries[i];
+    [...side.children].forEach((b, j) => b.classList.toggle('sel', j === i));
+    side.children[i].scrollIntoView?.({ block: 'nearest' });
+    back.disabled = i >= entries.length - 1; fwd.disabled = i <= 0;
+    addr.textContent = `C:\\${app.name}\\${e.date ?? e.id}`;
+    markRead(`${comp.id}/${app.id}/${e.id}`);
+    let text = e.text;
+    for (const extra of e.appendIf ?? []) if (meets(extra.when)) text += `\n${extra.text}`;
+    view.replaceChildren(e.title ? h('h3', {}, e.title) : null, richText(text, { source: e.source ?? app.name }));
+    view.scrollTop = 0;
+  };
+  go(0);
+  return h('div', { class: 'appwin-body logbook' },
+    h('div', { class: 'exp-bar' }, back, fwd, addr),
+    h('div', { class: 'lg-cols' }, side, view));
 }
