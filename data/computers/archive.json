@@ -414,10 +414,5 @@
     {
       "shared": "weather-live"
     }
-  ],
-  "lockscreen": {
-    "title": "锁屏壁纸",
-    "source": "锁屏壁纸",
-    "text": "[[妞妞三周岁  JT115.05.12]]\n爸爸在山上想你"
-  }
+  ]
 }

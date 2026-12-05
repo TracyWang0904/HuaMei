@@ -206,10 +206,5 @@
     {
       "shared": "weather-live"
     }
-  ],
-  "lockscreen": {
-    "title": "锁屏壁纸",
-    "source": "锁屏壁纸",
-    "text": "[[小舟]]\nJT089.03.02 — [[JT110.11.27]]\n息岭北口"
-  }
+  ]
 }

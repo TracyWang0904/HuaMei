@@ -6,6 +6,9 @@ import * as S from '../core/state.js';
 import { on } from '../core/events.js';
 import { applyEffects, meets } from '../core/effects.js';
 import { shell } from '../core/data.js';
+import { STATUS } from './deskicons.js';
+
+const searchIcon = () => { const e = h('span', { class: 'cs-ico' }); e.innerHTML = STATUS.search; return e; };
 
 export const chatUnread = () => !S.get().flags.includes('chat-read');
 
@@ -23,7 +26,7 @@ export function openChat(thread) {
   const msgs = h('div', { class: 'cmsgs' });
   const visible = (th) => th.messages.filter((m) => meets(m.showWhen));
   const render = () => {
-    list.replaceChildren(h('div', { class: 'csearch' }, h('span', {}, '⌕'), t('shell.chat.search')),
+    list.replaceChildren(h('div', { class: 'csearch' }, searchIcon(), t('shell.chat.search')),
       ...shell.chat.threads.map((th) => {
         const last = visible(th).at(-1);
         return h('button', { type: 'button', class: 'cthread' + (th.id === cur ? ' on' : ''), onclick: () => { cur = th.id; render(); } },
