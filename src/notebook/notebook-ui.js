@@ -4,10 +4,11 @@ import { t } from '../core/i18n.js';
 import { on } from '../core/events.js';
 import * as S from '../core/state.js';
 import { notebookIntro } from '../core/data.js';
+import { noteLines } from '../core/notebook.js';
 import { openWindow } from '../ui/window.js';
 
-// 笔记本只显示：序章手写页、收录的词（按出处分页）、凭证。不写解释和推测。
-// 版式和内网的日志一样：左边一栏是页（第一页、各个出处、凭证），右边是那一页的内容，顶上箭头翻页。
+// 笔记本只显示：第一页采访笔记、整理好的短句（按人物和主题分页）、凭证。
+// 版式和内网的日志一样：左边一栏是页（第一页、各个主题、凭证），右边是那一页的内容，顶上箭头翻页。
 export function openNotebook() {
   const addr = h('span', { class: 'exp-addr' });
   const back = h('button', { type: 'button', class: 'exp-nav', 'aria-label': t('log.prev'), onclick: () => go(idx - 1) }, '←');
@@ -21,14 +22,10 @@ export function openNotebook() {
   let idx = 0, current = 'intro', pages = [];
   const buildPages = () => {
     const s = S.get();
-    const bySource = new Map();
-    for (const [w, srcs] of Object.entries(s.notebook)) {
-      if (!bySource.has(srcs[0])) bySource.set(srcs[0], []);
-      bySource.get(srcs[0]).push(w);
-    }
     return [
       { key: 'intro', label: t('notebook.first'), content: () => [h('h3', {}, notebookIntro.title), h('p', { class: 'paper' }, notebookIntro.text)] },
-      ...[...bySource].map(([src, words]) => ({ key: `src:${src}`, label: src, content: () => [h('h3', {}, src), list(words)] })),
+      ...notebookIntro.topics.map((tp) => ({ tp, lines: noteLines(tp.groups, s.notebook) })).filter((x) => x.lines.length)
+        .map(({ tp, lines }) => ({ key: `topic:${tp.name}`, label: tp.name, content: () => [h('h3', {}, tp.name), list(lines)] })),
       { key: 'items', label: t('notebook.items'), content: () => [h('h3', {}, t('notebook.items')), list(s.items.map((i) => i.name))] },
     ];
   };

@@ -588,6 +588,7 @@ body:not(.in-intranet) .itask { display: none; }
 .nb.logbook .lg-main { flex: 1; min-width: 0; overflow: auto; color: #000; }
 .nb.logbook .lg-main h3 { margin: 0 0 6px; font-size: 1em; }
 .nb.logbook .lg-main ul { margin: 0; padding: 0 0 0 20px; background: none; box-shadow: none; border: 0; }
+.nb.logbook .lg-main li { white-space: pre-wrap; margin-bottom: 4px; }
 .nb.logbook .lg-main .paper { margin: 0; padding: 0; background: none; box-shadow: none; border: 0; max-height: none; white-space: pre-wrap; }
 /* 记者电脑上的备忘录 */
 .notewin .nb.logbook { padding: 0; gap: 0; }
