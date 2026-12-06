@@ -9,6 +9,7 @@ import { puzzlePanel } from '../puzzle/puzzle-panel.js';
 import { openNotebook } from '../notebook/notebook-ui.js';
 import { markRead } from '../ui/doc-viewer.js';
 import { logView } from '../ui/logbook.js';
+import { imView } from '../ui/imview.js';
 
 // BN内网工作站：双击电脑图标后弹出一个窗口。先是登录对话框，登录后变成应用图标窗口；
 // 每个应用再各开一个自己的窗口，和内网桌面的任务栏统一，不再有嵌套的桌面。
@@ -51,6 +52,7 @@ export function openWorkstation(computerId) {
 //   actions     条目下面的按钮（比如办公桌电子锁的“解锁”），点一次生效
 function appBody(app, comp) {
   if (app.layout === 'log') return logView({ name: app.name, entries: app.entries ?? [], idPrefix: `${comp.id}/${app.id}` });
+  if (app.layout === 'im') return imView({ name: app.name, entries: app.entries ?? [], idPrefix: `${comp.id}/${app.id}` });
   const entries = app.entries ?? [];
   const view = h('div', { class: 'entry' + (entries.some((e) => e.pages) ? ' paged' : '') });
   let current;
