@@ -2,14 +2,11 @@
 import computerPng from '/assets/img/ui/computer.png';
 import folderPng from '/assets/img/ui/folder.png';
 import documentsPng from '/assets/img/ui/documents.png';
-import textfilePng from '/assets/img/ui/textfile.png';
 import keyPng from '/assets/img/ui/key.png';
 import checkPng from '/assets/img/ui/check.png';
 import warningPng from '/assets/img/ui/warning.png';
 import errorPng from '/assets/img/ui/error.png';
-import fileTextPng from '/assets/img/ui/file-text.png';
 import fileImagePng from '/assets/img/ui/file-image.png';
-import folderOrangePng from '/assets/img/ui/folder-orange.png';
 
 import recyclePng from '/assets/img/ui/recycle.png';
 import globePng from '/assets/img/ui/globe.png';
@@ -29,7 +26,7 @@ import musicPng from '/assets/img/ui/music.png';
 import projectPng from '/assets/img/ui/project.png';
 import txtPng from '/assets/img/ui/txt.png';
 
-const PNG = { music: musicPng, project: projectPng, txt: txtPng, mail: mailPng, weather: weatherPng, tasks: tasksPng, computer: computerPng, folder: folderPng, documents: documentsPng, doc: textfilePng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng, 'file-text': fileTextPng, 'file-image': fileImagePng, 'folder-open': folderOrangePng, trash: recyclePng, globe: globePng, network: networkPng, phone: phonePng, setup: winsetupPng, calendar: calendarPng, film: filmPng, book2: book2Png, notes: notesPng, find: findPng, cd: diskPng, mypics: fileImagePng };
+const PNG = { music: musicPng, project: projectPng, txt: txtPng, mail: mailPng, weather: weatherPng, tasks: tasksPng, computer: computerPng, folder: folderPng, documents: documentsPng, doc: txtPng, key: keyPng, check: checkPng, warning: warningPng, error: errorPng, info: checkPng, 'file-text': txtPng, 'file-image': fileImagePng, 'folder-open': folderPng, trash: recyclePng, globe: globePng, network: networkPng, phone: phonePng, setup: winsetupPng, calendar: calendarPng, film: filmPng, book2: book2Png, notes: notesPng, find: findPng, cd: diskPng, mypics: fileImagePng };
 
 const S = {
   doc: '<path d="M3.5 1.5h7l3 3v10h-10z" fill="#fff" stroke="#000"/><path d="M10.5 1.5v3h3" fill="#c0c0c0" stroke="#000"/><path d="M5 7.5h6M5 9.5h6M5 11.5h4" stroke="#000080"/>',
@@ -49,7 +46,7 @@ const S = {
 
 // 应用 id → 图标；没有登记的用文档图标
 const BY_APP = {
-  'news-0622': 'globe', 'weather-live': 'weather', tasks: 'tasks', schedule: 'calendar', mail: 'mail', im: 'network', recycle: 'trash', notebook: 'notes',
+  'news-0622': 'globe', 'weather-live': 'weather', tasks: 'tasks', schedule: 'tasks', mail: 'mail', im: 'network', recycle: 'trash', notebook: 'notes',
   base: 'computer', access: 'key', dutylog: 'book2',
   db: 'find', dorm: 'documents', mailreg: 'documents', memo: 'notes', board: 'setup',
   map: 'file-image', files: 'folder', office: 'phone', telegram: 'network', code: 'key', recv: 'network',
