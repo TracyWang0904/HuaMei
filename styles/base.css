@@ -566,6 +566,15 @@ body:not(.in-intranet) .itask { display: none; }
 .logbook .lg-side button { display: block; width: 100%; text-align: left; font: inherit; font-size: .9em; color: #000; background: none; border: 0; padding: 3px 6px; white-space: nowrap; }
 .logbook .lg-side button.sel { background: var(--navy); color: #fff; }
 .logbook .lg-main { padding: 10px 14px; line-height: 1.7; }
+.logbook .im-main { flex: 1; min-width: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; background: #dbe0ec; }
+.im-head { align-self: center; font-weight: bold; padding-bottom: 4px; }
+.im-time { align-self: center; font-size: .8em; color: #6b7080; margin-top: 4px; }
+.im-msg { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.im-msg.me { align-items: flex-end; }
+.im-from { font-size: .75em; color: #6b7080; margin-left: 10px; }
+.im-bub { max-width: 78%; padding: 5px 12px; line-height: 1.5; border-radius: 16px; background: #fff; border: 1px solid #a9afc4; color: #000; white-space: pre-wrap; }
+.im-msg.me .im-bub { background: #b5d9a4; border-color: #8fb67e; }
+.im-bub .rich { white-space: pre-wrap; }
 
 /* 表格式资料（宿舍分配总表） */
 .dtable { width: 100%; border-collapse: collapse; table-layout: fixed; white-space: normal; line-height: 1.5; }
@@ -614,3 +623,13 @@ body:not(.in-intranet) .itask { display: none; }
 .modal-win.terminal .nb.logbook .lg-side button.sel { background: #2cff5a; color: #000; text-shadow: none; }
 .modal-win.terminal .nb.logbook .lg-main { color: #2cff5a; text-shadow: 0 0 6px rgba(44,255,90,.55); }
 .modal-win.terminal .nb.logbook .lg-main ul, .modal-win.terminal .nb.logbook .lg-main .paper { background: none; border: 0; }
+
+/* 内网桌面：账号的应用和文件 */
+.dicon2 .di-ico { position: relative; }
+.dicon2 .di-lock { position: absolute; right: -6px; bottom: -4px; }
+.dicon2 .di-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dicon2.done .di-ico { opacity: .6; }
+.sm-who { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; font-weight: bold; white-space: nowrap; }
+.sm-sub li.cur > button { font-weight: bold; }
+.itask .tb-who { margin-left: auto; white-space: nowrap; }
+.itask .tb-who + .tray { margin-left: 0; }

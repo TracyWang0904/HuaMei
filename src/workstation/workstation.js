@@ -1,48 +1,31 @@
 import { h, richText } from '../ui/dom.js';
-import { icon, appIcon } from '../ui/icons.js';
+import { appIcon } from '../ui/icons.js';
+import { openModal } from '../ui/modal.js';
 import { openWindow } from '../ui/window.js';
 import { t } from '../core/i18n.js';
 import * as S from '../core/state.js';
 import { applyEffects, meets } from '../core/effects.js';
-import { computers, resolveApp } from '../core/data.js';
+import { resolveApp } from '../core/data.js';
 import { puzzlePanel } from '../puzzle/puzzle-panel.js';
-import { openNotebook } from '../notebook/notebook-ui.js';
 import { markRead } from '../ui/doc-viewer.js';
 import { logView } from '../ui/logbook.js';
+import { imView } from '../ui/imview.js';
 
-// BN内网工作站：双击电脑图标后弹出一个窗口。先是登录对话框，登录后变成应用图标窗口；
-// 每个应用再各开一个自己的窗口，和内网桌面的任务栏统一，不再有嵌套的桌面。
-export function openWorkstation(computerId) {
-  const comp = computers[computerId];
-  const needLogin = () => comp.login && !S.get().loggedIn.includes(comp.id);
-  const body = h('div', { class: 'wsw' });
-  const w = openWindow({ id: `ws-${computerId}`, title: `${t('ws.title')} - ${comp.name}`, iconName: 'computer', className: 'wswin', width: 560, body });
+// BN内网工作站：应用直接摆在内网桌面上，每个应用开一个自己的窗口。
+// 个人应用要先登录这台电脑（弹一个密码框），新闻、天气这类共用应用不用。
+export const isLocked = (comp, app) => !!comp.login && !app.shared && !S.get().loggedIn.includes(comp.id);
 
-  function render() { body.replaceChildren(needLogin() ? loginView() : appsView()); }
+export function openApp(comp, raw) {
+  if (isLocked(comp, raw)) return openLogin(comp, () => openApp(comp, raw));
+  const app = resolveApp(raw);
+  openWindow({ id: `app-${comp.id}-${app.id}`, title: app.name, iconName: appIcon(app), className: 'appwin' + (app.style === 'terminal' ? ' termwin' : ''), width: app.width ?? 560, height: app.height ?? 380, body: appBody(app, comp) });
+}
 
-  // 登录：素材里“Welcome”对话框的样子，钥匙图标 + 输入框。
-  function loginView() {
-    return h('div', { class: 'wlogin' },
-      h('div', { class: 'wl-row' }, h('div', { class: 'wl-main' },
-        comp.owner ? h('p', {}, t('ws.owner', { name: comp.owner })) : null,
-        puzzlePanel(comp.login, { onSolved: () => { applyEffects([{ login: comp.id }]); setTimeout(render, 500); } }))));
-  }
-
-  function appsView() {
-    const apps = comp.apps.map(resolveApp);
-    const open = (app) => {
-      if (app.special === 'notebook') return openNotebook();
-      openWindow({ id: `app-${comp.id}-${app.id}`, title: app.name, iconName: appIcon(app), className: 'appwin' + (app.style === 'terminal' ? ' termwin' : ''), width: app.width ?? 560, height: app.height ?? 380, body: appBody(app, comp) });
-    };
-    return h('div', { class: 'term-page' },
-      h('div', { class: 'exp-bar' }, h('span', { class: 'exp-nav' }, '←'), h('span', { class: 'exp-nav dis' }, '→'),
-        h('span', { class: 'exp-addr' }, `\\\\BN\\${comp.name}\\`), h('span', { class: 'exp-nav' }, '≡')),
-      h('div', { class: 'exp-grid' }, apps.map((a) => h('button', { type: 'button', class: 'exp-file', onclick: () => open(a) }, icon(appIcon(a), 44), h('span', {}, a.name)))),
-      h('div', { class: 'exp-status' }, t('shell.exp.count', { n: apps.length })));
-  }
-
-  render();
-  return w;
+// 登录：钥匙图标 + 输入框
+function openLogin(comp, then) {
+  const m = openModal({ title: `${t('ws.title')} - ${comp.name}`, body: h('div', { class: 'wlogin' },
+    comp.owner ? h('p', {}, t('ws.owner', { name: comp.owner })) : null,
+    puzzlePanel(comp.login, { onSolved: () => { applyEffects([{ login: comp.id }]); setTimeout(() => { m.close(); then(); }, 500); } })) });
 }
 
 // 应用窗口。条目可以：
@@ -51,6 +34,7 @@ export function openWorkstation(computerId) {
 //   actions     条目下面的按钮（比如办公桌电子锁的“解锁”），点一次生效
 function appBody(app, comp) {
   if (app.layout === 'log') return logView({ name: app.name, entries: app.entries ?? [], idPrefix: `${comp.id}/${app.id}` });
+  if (app.layout === 'im') return imView({ name: app.name, entries: app.entries ?? [], idPrefix: `${comp.id}/${app.id}` });
   const entries = app.entries ?? [];
   const view = h('div', { class: 'entry' + (entries.some((e) => e.pages) ? ' paged' : '') });
   let current;

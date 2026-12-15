@@ -7,11 +7,13 @@
         {
           "id": "ch1-duty",
           "name": "值班室",
+          "account": "赵立平",
           "initial": true
         },
         {
           "id": "ch2-archive",
-          "name": "档案室"
+          "name": "档案室",
+          "account": "刘小满"
         },
         {
           "id": "ch3-command",
@@ -19,11 +21,13 @@
         },
         {
           "id": "ch3-secretary",
-          "name": "机要室"
+          "name": "机要室",
+          "account": "林棠"
         },
         {
           "id": "ch3-commander",
-          "name": "司令员办公室"
+          "name": "司令员办公室",
+          "account": "胡丽霞"
         },
         {
           "id": "free-307",
@@ -58,7 +62,8 @@
       "places": [
         {
           "id": "ch4-medical",
-          "name": "医疗区 / 太平间"
+          "name": "医疗区 / 太平间",
+          "account": "魏岚"
         },
         {
           "id": "b1-elevator",
@@ -72,7 +77,8 @@
       "places": [
         {
           "id": "ch5-lab",
-          "name": "季卿的实验室"
+          "name": "季卿的实验室",
+          "account": "季卿"
         },
         {
           "id": "ch6-room",
