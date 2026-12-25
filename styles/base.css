@@ -475,8 +475,8 @@ body:not(.in-intranet) .itask { display: none; }
 .itask .sp { flex: 0; }
 
 /* —— 内网桌面：图标网格（图标和文字沿中轴对齐）—— */
-.idesk { display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 118px); grid-auto-columns: 108px; align-content: start; justify-content: start; gap: 4px 6px; padding: 14px 10px; }
-.dicon2 { width: 108px; height: 118px; box-sizing: border-box; padding: 4px 2px; gap: 4px; justify-content: flex-start; align-items: center; text-align: center; cursor: default; }
+.idesk { display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, minmax(100px, 1fr)); grid-auto-columns: 124px; align-content: start; justify-content: start; gap: 4px 6px; padding: 14px 10px; }
+.dicon2 { width: 124px; height: 100%; min-height: 0; box-sizing: border-box; padding: 4px 2px; gap: 4px; justify-content: flex-start; align-items: center; text-align: center; cursor: default; }
 .dicon2 .di-ico { height: 48px; width: 48px; display: flex; align-items: center; justify-content: center; }
 .dicon2 .di-name { display: block; max-width: 100%; line-height: 1.25; overflow-wrap: anywhere; padding: 0 2px; }
 .dicon2.sel .di-name, .dicon2:focus-visible .di-name { background: var(--navy); outline: 1px dotted #ff0; text-shadow: none; }
